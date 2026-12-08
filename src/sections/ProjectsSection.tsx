@@ -19,7 +19,7 @@ type ProjectCardProps = {
  * stay readable. Projects without a figure stay compact in a two-up row.
  */
 function ProjectCard({ project, roleLabel, externalLinkLabel, delay }: ProjectCardProps) {
-  const isWide = Boolean(project.figure);
+  const isWide = Boolean(project.figures);
   const classNames = [
     'project-card',
     isWide ? 'project-card--wide' : '',
@@ -68,7 +68,7 @@ function ProjectCard({ project, roleLabel, externalLinkLabel, delay }: ProjectCa
         )}
       </div>
 
-      {project.figure ? <ProjectFigurePanel figure={project.figure} /> : null}
+      {project.figures ? <ProjectFigurePanel figures={project.figures} /> : null}
     </Reveal>
   );
 }
@@ -98,8 +98,8 @@ function ProjectCardLinks({ project, externalLinkLabel }: ProjectCardLinksProps)
 export function ProjectsSection() {
   const { language } = useLanguage();
   const { projects, externalLinkLabel } = localizedContent[language];
-  const withEvidence = projects.items.filter((project) => project.figure);
-  const compact = projects.items.filter((project) => !project.figure);
+  const withEvidence = projects.items.filter((project) => project.figures);
+  const compact = projects.items.filter((project) => !project.figures);
 
   return (
     <section id="projects" className="section section-band">
@@ -109,7 +109,7 @@ export function ProjectsSection() {
         <div className="project-stack">
           {withEvidence.map((project, index) => (
             <ProjectCard
-              key={project.name}
+              key={project.id ?? project.name}
               project={project}
               roleLabel={projects.roleLabel}
               externalLinkLabel={externalLinkLabel}

@@ -49,7 +49,7 @@ export function ExperienceSection() {
                   </ul>
                 </div>
 
-                {item.evidence ? <ProjectFigurePanel figure={item.evidence} /> : null}
+                {item.evidence ? <ProjectFigurePanel figures={[item.evidence]} /> : null}
 
                 <div className="entry-footer">
                   <ul className="inline-list type-meta">

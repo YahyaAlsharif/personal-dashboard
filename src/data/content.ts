@@ -27,6 +27,8 @@ export type EducationItem = {
 
 export type ProjectFigure = {
   src: string;
+  previewSrc?: string;
+  thumbnailSrc?: string;
   alt: string;
   /** Intrinsic size, so the page does not jump while the image loads. */
   width: number;
@@ -63,7 +65,7 @@ export type Project = {
   points: string[];
   tags: string[];
   brandMark?: BrandMark;
-  figure?: ProjectFigure;
+  figures?: [ProjectFigure, ...ProjectFigure[]];
   links?: LocalizedLink[];
 };
 
@@ -188,6 +190,13 @@ export type DashboardContent = {
     open: string;
     closeButton: string;
     closeAriaLabel: string;
+    thumbnails: string;
+    previousThumbnails: string;
+    nextThumbnails: string;
+    previousImage: string;
+    nextImage: string;
+    zoomIn: string;
+    zoomOut: string;
   };
   externalLinkLabel: string;
   backToTop: string;
@@ -205,6 +214,14 @@ const cellLeaderboardHref = `${import.meta.env.BASE_URL}projects/cell-segmentati
 const mawhubMarkHref = `${import.meta.env.BASE_URL}experience/mawhub-mark.svg`;
 const worldSkillsBadgeHref = `${import.meta.env.BASE_URL}experience/worldskills-badge.webp`;
 const worldSkillsPhotoHref = `${import.meta.env.BASE_URL}experience/worldskills-software-testing.webp`;
+const onKithPosterHref = `${import.meta.env.BASE_URL}projects/onkith-poster.pdf`;
+const onKithPosterPreview = `${import.meta.env.BASE_URL}projects/onkith-poster-preview.webp`;
+const onKithChartThumbnail = `${import.meta.env.BASE_URL}projects/onkith-ood-comparison-thumb.webp`;
+
+function galleryImage(slug: string, width: number, height: number, alt: string, caption: string): ProjectFigure {
+  const href = `${import.meta.env.BASE_URL}projects/${slug}`;
+  return { src: `${href}.webp`, thumbnailSrc: `${href}-thumb.webp`, width, height, alt, caption };
+}
 
 const certificateImage = (slug: string, alt: string, width: number, height: number) => ({
   src: `${import.meta.env.BASE_URL}certificates/${slug}.webp`,
@@ -217,6 +234,7 @@ const certificateImage = (slug: string, alt: string, width: number, height: numb
 export const portraitSrc = portrait;
 
 const links = {
+  cohort: 'https://cohort.mawhub.io/',
   linkedin: 'https://www.linkedin.com/in/yahya-alsharif-204103304',
   github: 'https://github.com/YahyaAlsharif',
   kaggle: 'https://www.kaggle.com/ghostylicious',
@@ -307,7 +325,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     about: {
       title: 'About Me',
       paragraphs: [
-        'I work where software engineering and applied AI meet. As an AI Engineer at Mawhub, I take implementation work from product requirements to delivery: planning changes across existing codebases, implementing and testing them, and keeping what ships aligned with what was specified. Alongside that, I study Software Engineering at Umm Al-Qura University.',
+        'I work where software engineering and applied AI meet. As an AI Engineer at MawHub, I lead Cohort development and take its AI-assisted and client-facing features from product requirements through implementation and testing. Alongside that, I study Software Engineering at Umm Al-Qura University.',
         'On the AI side, I care about the whole path from data and label design through training and evaluation to quantisation and measurement on the hardware a model will actually run on. Testing is the other half of how I work: after four months of preparation, I represented Saudi Arabia in Software Testing at WorldSkills Shanghai 2026. I would rather report a measured result than a hopeful one.',
       ],
     },
@@ -373,20 +391,36 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     experience: {
       title: 'Experience',
-      lede: 'AI engineering at Mawhub, an applied AI internship at KAUST Academy, and competition in software testing and machine learning.',
+      lede: 'AI engineering at MawHub, internships at Makkah Municipality and KAUST Academy, and competition in software testing and machine learning.',
       items: [
         {
           role: 'AI Engineer',
-          organization: 'Mawhub',
+          organization: 'MawHub',
           period: 'Sep 2026 to Present',
-          focus: 'Implementation of AI and software changes, from product requirements to delivery',
-          brandMark: { src: mawhubMarkHref, alt: 'Mawhub logo' },
+          focus: 'Cohort development lead',
+          brandMark: { src: mawhubMarkHref, alt: 'MawHub logo' },
           points: [
-            'Own implementation work from product requirements to delivery, turning product intent into technical plans across existing codebases.',
-            'Identify and help resolve the technical and product decisions that implementation depends on.',
-            'Implement, test and review AI and software changes through Git and GitHub workflows, documenting and integrating each change while keeping delivered behaviour aligned with the documented requirements.',
+            'Lead the Cohort development team and coordinate the implementation and review of product improvements.',
+            'Work with product designers to bring approved public and client-facing experiences to the platform.',
+            'Build tools that collect evidence of interns’ work and turn it into AI-assisted summaries for review.',
           ],
-          tags: ['Applied AI', 'Software engineering', 'Testing', 'Code review', 'Git and GitHub'],
+          tags: ['Technical leadership', 'Applied AI', 'Product development'],
+          links: [{ label: 'View the Cohort project', href: '#project-cohort' }],
+        },
+        {
+          role: 'Software Engineering Intern',
+          organization: 'Makkah Municipality',
+          period: 'Aug 2026 to Dec 2026',
+          focus: 'Design, development and validation of a digital UAT platform',
+          points: [
+            'Designed and built the initial interactive HTML prototype and contributed to the platform’s UI and UX design.',
+            'Collaborated with the team on application development, integration and usability improvements.',
+            'Explored AI-assisted test-case review through a separate prototype.',
+            'Tested desktop and mobile workflows in Arabic and English, checking usability and localization.',
+            'Helped stabilize Version 1 and submit it for stakeholder review and approval.',
+          ],
+          tags: ['Prototyping', 'Bilingual UX', 'Software testing'],
+          links: [{ label: 'View the UAT project', href: '#project-makkah-uat' }],
         },
         {
           role: 'AI Intern',
@@ -471,6 +505,47 @@ export const localizedContent: Record<Language, DashboardContent> = {
       roleLabel: 'Role',
       items: [
         {
+          id: 'project-cohort',
+          name: 'MawHub Cohort',
+          status: 'MawHub product | In active development',
+          role: 'Development team lead',
+          featured: true,
+          description:
+            'Cohort helps companies discover and evaluate Saudi interns through evidence of their work, skills and progress. I lead the team developing the platform.',
+          points: [
+            'Lead development and implement approved page redesigns from our product designers.',
+            'Automated collection of work evidence from GitHub, Plane and Figma.',
+            'Developed an AI-assisted workflow with three specialized agents and a summarizer to turn work evidence into professional summaries.',
+          ],
+          tags: ['Talent discovery', 'Applied AI'],
+          figures: [
+            galleryImage('cohort-home', 1590, 1298, 'Public Cohort homepage with a Saudi internship headline and a week-by-week work visualization', 'Public Cohort homepage and the cohort’s weekly work visualization.'),
+            galleryImage('cohort-talent', 1565, 1173, 'Public Cohort talent directory with track filters and intern cards', 'Public talent directory, with work summaries and track filters.'),
+          ],
+          links: [{ label: 'Visit Cohort', href: links.cohort, external: true }],
+        },
+        {
+          id: 'project-makkah-uat',
+          name: 'Makkah Digital User Acceptance Testing (UAT) Platform',
+          status: 'Internship team project | Version 1 submitted for review',
+          description:
+            'A centralized platform that helps municipal teams organize user acceptance testing, so they can check that digital services meet users’ needs before release.',
+          points: [
+            'Built the initial interactive prototype and helped turn the team’s designs into a working bilingual platform.',
+            'Contributed to implementation and integration, and validated workflows across desktop and mobile.',
+            'Helped stabilize Version 1 for submission and separately explored AI-assisted test-case review.',
+          ],
+          tags: ['User acceptance testing', 'Bilingual UX'],
+          figures: [
+            galleryImage('makkah-uat-dashboard', 1560, 1000, 'UAT dashboard showing testing metrics and recent demonstration requests', 'Dashboard with testing metrics and recent requests.'),
+            galleryImage('makkah-uat-request', 1560, 1000, 'Form for creating a user acceptance testing request', 'Request form for setting up a new round of testing.'),
+            galleryImage('makkah-uat-execution', 1560, 1000, 'Execution page showing test cases and demonstration results', 'Test execution and example results.'),
+            galleryImage('makkah-uat-issues', 1560, 1000, 'Issues and re-testing page showing demonstration defects', 'Issue tracking and re-testing.'),
+            galleryImage('makkah-uat-report', 1560, 1000, 'UAT report for a fictional accepted request', 'Summary report for a completed demo request.'),
+            galleryImage('makkah-uat-overview-ar', 1560, 1000, 'Arabic request overview in a right-to-left layout', 'Request overview in Arabic with a right-to-left layout.'),
+          ],
+        },
+        {
           id: 'project-onkith',
           name: 'OnKith: Privacy-Preserving Edge AI',
           status: 'KAUST Academy team project | Benchmarked on Raspberry Pi 5',
@@ -489,19 +564,29 @@ export const localizedContent: Record<Language, DashboardContent> = {
             src: onKithLogoHref,
             alt: 'OnKith logo',
           },
-          figure: {
-            src: onKithChartHref,
-            width: 1600,
-            height: 664,
-            alt: 'Three bar charts comparing TinyBERT-4 INT8 and DeBERTa-v3-xsmall INT8 on out-of-distribution fixtures: typed entity F1, private character recall and hard-negative false-positive rate, each on the OOD dev set and the frozen OOD final set',
-            caption:
-              'Out-of-distribution behaviour on identical 360-case fixtures: DeBERTa-v3-xsmall (Model V2) against TinyBERT-4 (Model V1). The frozen final set was scored once.',
-          },
+          figures: [
+            {
+              ...galleryImage('onkith-poster', 4200, 2971, 'Final KAUST Academy poster showing the OnKith voice pipeline and evaluation results', 'Final OnKith poster, KAUST Academy Summer Program 2026.'),
+              previewSrc: onKithPosterPreview,
+            },
+            galleryImage('onkith-presentation', 1800, 1200, 'Yahya presenting the OnKith poster to visitors', 'Presenting OnKith at the KAUST Academy Summer Program.'),
+            galleryImage('onkith-team', 1280, 960, 'The six OnKith team members standing in front of their poster', 'The OnKith team at the KAUST Academy poster exhibition.'),
+            {
+              src: onKithChartHref,
+              thumbnailSrc: onKithChartThumbnail,
+              width: 1600,
+              height: 664,
+              alt: 'Three bar charts comparing TinyBERT-4 INT8 and DeBERTa-v3-xsmall INT8 on out-of-distribution fixtures: typed entity F1, private character recall and hard-negative false-positive rate, each on the OOD dev set and the frozen OOD final set',
+              caption:
+                'Out-of-distribution behaviour on identical 360-case fixtures: DeBERTa-v3-xsmall (Model V2) against TinyBERT-4 (Model V1). The frozen final set was scored once.',
+            },
+          ],
           links: [
             { label: 'Visit OnKith', href: links.onKith, external: true },
             { label: 'Project repository', href: links.onKithRepository, external: true },
             { label: 'Model evaluation notebooks', href: links.onKithEvaluation, external: true },
             { label: 'OnKith on LinkedIn', href: links.onKithLinkedIn, external: true },
+            { label: 'View presentation poster (PDF)', href: onKithPosterHref, external: true },
           ],
         },
         {
@@ -519,13 +604,15 @@ export const localizedContent: Record<Language, DashboardContent> = {
             'The prototype covers authentication and roles, catalogue filtering, experience details, cart and simulated checkout, bookings, wishlists, provider onboarding and submissions, admin approval and moderation, and an Arabic and English interface. Presented as a poster and live demo at INJAZ 2026.',
           ],
           tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Flyway', 'JWT', 'Flutter', 'Docker'],
-          figure: {
-            src: esasHomeHref,
-            width: 1600,
-            height: 552,
-            alt: 'ESAS homepage showing authentic Saudi tourism experiences and search controls',
-            caption: 'Traveller-facing catalogue with keyword, city and category search.',
-          },
+          figures: [
+            {
+              src: esasHomeHref,
+              width: 1600,
+              height: 552,
+              alt: 'ESAS homepage showing authentic Saudi tourism experiences and search controls',
+              caption: 'Traveller-facing catalogue with keyword, city and category search.',
+            },
+          ],
           links: [{ label: 'View SRS (114 pages)', href: esasSrsHref, external: true }],
         },
         {
@@ -539,14 +626,16 @@ export const localizedContent: Record<Language, DashboardContent> = {
             'Ranked checkpoints on worst-seed score before mean score, then confirmed on unseen seeds: best episode 5,120 pipes, five-seed holdout mean 400.',
           ],
           tags: ['Reinforcement learning', 'Deep Q-Network', 'PyTorch', 'Evaluation design'],
-          figure: {
-            src: flappyChartHref,
-            width: 1650,
-            height: 600,
-            alt: 'Line chart of minimum, mean and maximum greedy pipe score across scheduled training transitions, with the minimum staying low while the maximum climbs',
-            caption:
-              'Why checkpoints are ranked on the worst seed: the maximum swings wildly while the minimum barely moves.',
-          },
+          figures: [
+            {
+              src: flappyChartHref,
+              width: 1650,
+              height: 600,
+              alt: 'Line chart of minimum, mean and maximum greedy pipe score across scheduled training transitions, with the minimum staying low while the maximum climbs',
+              caption:
+                'Why checkpoints are ranked on the worst seed: the maximum swings wildly while the minimum barely moves.',
+            },
+          ],
           links: [{ label: 'View repository', href: links.flappyBird, external: true }],
         },
         {
@@ -796,6 +885,13 @@ export const localizedContent: Record<Language, DashboardContent> = {
       open: 'View larger',
       closeButton: 'Close',
       closeAriaLabel: 'Close enlarged figure',
+      thumbnails: 'Image thumbnails',
+      previousThumbnails: 'Previous thumbnails',
+      nextThumbnails: 'Next thumbnails',
+      previousImage: 'Previous image',
+      nextImage: 'Next image',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Fit image',
     },
     externalLinkLabel: '(opens in a new tab)',
     backToTop: 'Back to top',
@@ -846,7 +942,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     about: {
       title: 'نبذة عني',
       paragraphs: [
-        'أعمل حيث تلتقي هندسة البرمجيات بالذكاء الاصطناعي التطبيقي. بصفتي مهندس ذكاء اصطناعي في Mawhub، أتولى أعمال التنفيذ من متطلبات المنتج حتى التسليم: أخطط للتغييرات عبر قواعد شيفرة قائمة، وأنفذها وأختبرها، وأحرص على أن يطابق ما يُسلَّم ما جرى تحديده. وإلى جانب ذلك أدرس هندسة البرمجيات في جامعة أم القرى.',
+        'أعمل حيث تلتقي هندسة البرمجيات بالذكاء الاصطناعي التطبيقي. بصفتي مهندس ذكاء اصطناعي في MawHub، أقود تطوير منصة Cohort وأعمل على ميزاتها المدعومة بالذكاء الاصطناعي والموجّهة للشركات، من تحديد المتطلبات إلى التنفيذ والاختبار. وإلى جانب ذلك أدرس هندسة البرمجيات في جامعة أم القرى.',
         'في جانب الذكاء الاصطناعي، يهمني المسار كاملًا: من تصميم البيانات والتسميات، مرورًا بالتدريب والتقييم، وصولًا إلى التكميم والقياس على الجهاز الذي سيعمل عليه النموذج فعلًا. والاختبار هو النصف الآخر من طريقة عملي: بعد أربعة أشهر من الاستعداد، مثّلت المملكة العربية السعودية في اختبار البرمجيات في WorldSkills Shanghai 2026. وأفضّل أن أعرض نتيجة مقيسة على نتيجة مأمولة.',
       ],
     },
@@ -912,20 +1008,36 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     experience: {
       title: 'الخبرة',
-      lede: 'هندسة الذكاء الاصطناعي في Mawhub، وتدريب تطبيقي في الذكاء الاصطناعي بأكاديمية كاوست، ومنافسات في اختبار البرمجيات وتعلم الآلة.',
+      lede: 'هندسة الذكاء الاصطناعي في MawHub، وتدريب لدى أمانة العاصمة المقدسة وأكاديمية كاوست، ومنافسات في اختبار البرمجيات وتعلم الآلة.',
       items: [
         {
           role: 'مهندس ذكاء اصطناعي',
-          organization: 'Mawhub',
+          organization: 'MawHub',
           period: 'سبتمبر 2026 حتى الآن',
-          focus: 'تنفيذ تغييرات الذكاء الاصطناعي والبرمجيات من متطلبات المنتج حتى التسليم',
-          brandMark: { src: mawhubMarkHref, alt: 'شعار Mawhub' },
+          focus: 'قيادة تطوير منصة Cohort',
+          brandMark: { src: mawhubMarkHref, alt: 'شعار MawHub' },
           points: [
-            'أتولى أعمال التنفيذ من متطلبات المنتج حتى التسليم، وأحوّل مقاصد المنتج إلى خطط تقنية عبر قواعد شيفرة قائمة.',
-            'أحدد القرارات التقنية وقرارات المنتج التي يعتمد عليها التنفيذ، وأساعد في حسمها.',
-            'أنفذ تغييرات الذكاء الاصطناعي والبرمجيات وأختبرها وأراجعها عبر مسارات عمل Git وGitHub، وأوثق كل تغيير وأدمجه مع الحفاظ على توافق السلوك المُسلَّم مع المتطلبات الموثقة.',
+            'أقود فريق تطوير Cohort وأنسّق تنفيذ تحسينات المنصة ومراجعتها.',
+            'أتعاون مع مصممي المنتج لتنفيذ التصاميم المعتمدة للواجهات العامة وواجهات الشركات.',
+            'أطوّر أدوات تجمع شواهد أعمال المتدربين وتلخّصها بمساعدة الذكاء الاصطناعي لتسهيل مراجعتها.',
           ],
-          tags: ['الذكاء الاصطناعي التطبيقي', 'هندسة البرمجيات', 'الاختبار', 'مراجعة الشيفرة', 'Git وGitHub'],
+          tags: ['القيادة التقنية', 'الذكاء الاصطناعي التطبيقي', 'تطوير المنتجات'],
+          links: [{ label: 'عرض مشروع Cohort', href: '#project-cohort' }],
+        },
+        {
+          role: 'متدرب هندسة برمجيات',
+          organization: 'أمانة العاصمة المقدسة',
+          period: 'أغسطس 2026 إلى ديسمبر 2026',
+          focus: 'تصميم وتطوير واختبار منصة رقمية لاختبار قبول المستخدم',
+          points: [
+            'صممت وطورت النموذج الأولي التفاعلي بلغة HTML، وأسهمت في تصميم واجهة المنصة وتجربة المستخدم.',
+            'تعاونت مع الفريق في تطوير التطبيق وتكامل أجزائه وتحسين سهولة استخدامه.',
+            'استكشفت إمكانية مراجعة حالات الاختبار بالذكاء الاصطناعي عبر نموذج أولي مستقل.',
+            'اختبرت مسارات العمل على الحاسوب والجوال بالعربية والإنجليزية، وتحققت من سهولة الاستخدام وملاءمة الواجهات لكل لغة.',
+            'أسهمت في تحسين استقرار الإصدار الأول وتقديمه لأصحاب المصلحة للمراجعة والاعتماد.',
+          ],
+          tags: ['النماذج الأولية', 'تجربة مستخدم ثنائية اللغة', 'اختبار البرمجيات'],
+          links: [{ label: 'عرض مشروع اختبار قبول المستخدم', href: '#project-makkah-uat' }],
         },
         {
           role: 'متدرب ذكاء اصطناعي',
@@ -1010,6 +1122,47 @@ export const localizedContent: Record<Language, DashboardContent> = {
       roleLabel: 'الدور',
       items: [
         {
+          id: 'project-cohort',
+          name: 'MawHub Cohort',
+          status: 'منتج MawHub | قيد التطوير',
+          role: 'قائد فريق التطوير',
+          featured: true,
+          description:
+            'تساعد منصة Cohort الشركات على اكتشاف المتدربين السعوديين وتقييمهم من خلال شواهد على أعمالهم ومهاراتهم وتقدمهم المهني. أقود الفريق الذي يطوّر المنصة.',
+          points: [
+            'أقود التطوير وأنفّذ التصاميم الجديدة المعتمدة التي أعدّها مصممو المنتج.',
+            'أتمتُّ جمع شواهد العمل من GitHub وPlane وFigma.',
+            'طوّرت سير عمل مدعومًا بالذكاء الاصطناعي بثلاثة وكلاء متخصصين وأداة تلخيص لتحويل شواهد العمل إلى ملخصات مهنية.',
+          ],
+          tags: ['اكتشاف المواهب', 'الذكاء الاصطناعي التطبيقي'],
+          figures: [
+            galleryImage('cohort-home', 1590, 1298, 'الصفحة العامة لمنصة Cohort تعرض عنوانًا عن المتدربين السعوديين ومخططًا لأعمالهم أسبوعًا بأسبوع', 'الصفحة العامة لمنصة Cohort ومخطط أعمال المتدربين أسبوعًا بأسبوع.'),
+            galleryImage('cohort-talent', 1565, 1173, 'دليل المواهب العام في منصة Cohort يعرض بطاقات المتدربين وخيارات التصفية حسب التخصص', 'دليل المواهب العام وملخصات أعمال المتدربين والتصفية حسب التخصص.'),
+          ],
+          links: [{ label: 'زيارة Cohort', href: links.cohort, external: true }],
+        },
+        {
+          id: 'project-makkah-uat',
+          name: 'منصة مكة الرقمية لاختبار قبول المستخدم (UAT)',
+          status: 'مشروع جماعي خلال التدريب | قُدّم الإصدار الأول للمراجعة',
+          description:
+            'منصة مركزية تساعد فرق الأمانة على تنظيم اختبارات قبول المستخدم والتحقق من أن الخدمات الرقمية تلبي احتياجات المستخدمين قبل إطلاقها.',
+          points: [
+            'بنيت النموذج الأولي التفاعلي وأسهمت في تحويل تصاميم الفريق إلى منصة عاملة باللغتين العربية والإنجليزية.',
+            'أسهمت في التنفيذ والتكامل وتحققت من مسارات العمل على الحاسوب والجوال.',
+            'أسهمت في تحسين استقرار الإصدار الأول استعدادًا لتقديمه، واستكشفت بشكل مستقل استخدام الذكاء الاصطناعي لمراجعة حالات الاختبار.',
+          ],
+          tags: ['اختبار قبول المستخدم', 'تجربة مستخدم ثنائية اللغة'],
+          figures: [
+            galleryImage('makkah-uat-dashboard', 1560, 1000, 'لوحة تعرض مؤشرات الاختبار والطلبات التجريبية الحديثة', 'لوحة المتابعة ومؤشرات الاختبار والطلبات الحديثة.'),
+            galleryImage('makkah-uat-request', 1560, 1000, 'نموذج إنشاء طلب جديد لاختبار قبول المستخدم', 'نموذج إعداد طلب لجولة اختبار جديدة.'),
+            galleryImage('makkah-uat-execution', 1560, 1000, 'صفحة تنفيذ الاختبار وفيها حالات اختبار ونتائج تجريبية', 'تنفيذ الاختبار وعرض نتائج تجريبية.'),
+            galleryImage('makkah-uat-issues', 1560, 1000, 'صفحة المشكلات وإعادة الاختبار وفيها بلاغات تجريبية', 'متابعة المشكلات وإعادة الاختبار.'),
+            galleryImage('makkah-uat-report', 1560, 1000, 'تقرير اختبار قبول المستخدم لطلب تجريبي مقبول', 'تقرير موجز لطلب تجريبي مكتمل.'),
+            galleryImage('makkah-uat-overview-ar', 1560, 1000, 'نظرة عامة على الطلب بالعربية مع واجهة من اليمين إلى اليسار', 'نظرة عامة على الطلب بواجهة عربية من اليمين إلى اليسار.'),
+          ],
+        },
+        {
           id: 'project-onkith',
           name: 'OnKith: ذكاء اصطناعي طرفي يحفظ الخصوصية',
           status: 'مشروع جماعي في أكاديمية كاوست | جرى قياسه على Raspberry Pi 5',
@@ -1028,19 +1181,29 @@ export const localizedContent: Record<Language, DashboardContent> = {
             src: onKithLogoHref,
             alt: 'شعار OnKith',
           },
-          figure: {
-            src: onKithChartHref,
-            width: 1600,
-            height: 664,
-            alt: 'ثلاثة مخططات أعمدة تقارن بين TinyBERT-4 INT8 وDeBERTa-v3-xsmall INT8 على بيانات خارج التوزيع: F1 للكيانات المصنفة، واستدعاء المحارف الخاصة، ومعدل الإيجابيات الكاذبة في الأمثلة السلبية الصعبة، على مجموعة التطوير والمجموعة النهائية الثابتة',
-            caption:
-              'السلوك خارج التوزيع على 360 حالة متطابقة: DeBERTa-v3-xsmall (Model V2) مقابل TinyBERT-4 (Model V1). قيست المجموعة النهائية الثابتة مرة واحدة فقط.',
-          },
+          figures: [
+            {
+              ...galleryImage('onkith-poster', 4200, 2971, 'ملصق OnKith النهائي لأكاديمية كاوست يعرض مسار معالجة الصوت ونتائج التقييم', 'ملصق OnKith النهائي في برنامج أكاديمية كاوست الصيفي 2026.'),
+              previewSrc: onKithPosterPreview,
+            },
+            galleryImage('onkith-presentation', 1800, 1200, 'يحيى يشرح ملصق OnKith أمام الزوار', 'عرض مشروع OnKith في برنامج أكاديمية كاوست الصيفي.'),
+            galleryImage('onkith-team', 1280, 960, 'أعضاء فريق OnKith الستة أمام ملصق المشروع', 'فريق OnKith في معرض ملصقات أكاديمية كاوست.'),
+            {
+              src: onKithChartHref,
+              thumbnailSrc: onKithChartThumbnail,
+              width: 1600,
+              height: 664,
+              alt: 'ثلاثة مخططات أعمدة تقارن بين TinyBERT-4 INT8 وDeBERTa-v3-xsmall INT8 على بيانات خارج التوزيع: F1 للكيانات المصنفة، واستدعاء المحارف الخاصة، ومعدل الإيجابيات الكاذبة في الأمثلة السلبية الصعبة، على مجموعة التطوير والمجموعة النهائية الثابتة',
+              caption:
+                'السلوك خارج التوزيع على 360 حالة متطابقة: DeBERTa-v3-xsmall (Model V2) مقابل TinyBERT-4 (Model V1). قيست المجموعة النهائية الثابتة مرة واحدة فقط.',
+            },
+          ],
           links: [
             { label: 'زيارة OnKith', href: links.onKith, external: true },
             { label: 'مستودع المشروع', href: links.onKithRepository, external: true },
             { label: 'دفاتر تقييم النموذج', href: links.onKithEvaluation, external: true },
             { label: 'OnKith على LinkedIn', href: links.onKithLinkedIn, external: true },
+            { label: 'عرض ملصق المشروع (PDF)', href: onKithPosterHref, external: true },
           ],
         },
         {
@@ -1058,13 +1221,15 @@ export const localizedContent: Record<Language, DashboardContent> = {
             'يشمل النموذج الأولي المصادقة والأدوار، وتصفية الكتالوج، وتفاصيل التجارب، والسلة والدفع المحاكى، والحجوزات، وقوائم الأمنيات، وتسجيل مقدمي الخدمة وتقديم تجاربهم، وموافقة المشرف والإشراف على المحتوى، وواجهة بالعربية والإنجليزية. وقُدّم ملصقًا وعرضًا مباشرًا في معرض INJAZ 2026.',
           ],
           tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Flyway', 'JWT', 'Flutter', 'Docker'],
-          figure: {
-            src: esasHomeHref,
-            width: 1600,
-            height: 552,
-            alt: 'الصفحة الرئيسية لمنصة ESAS تعرض تجارب سياحية سعودية أصيلة وخيارات البحث',
-            caption: 'كتالوج موجه للمسافر مع بحث بالكلمة المفتاحية والمدينة والفئة.',
-          },
+          figures: [
+            {
+              src: esasHomeHref,
+              width: 1600,
+              height: 552,
+              alt: 'الصفحة الرئيسية لمنصة ESAS تعرض تجارب سياحية سعودية أصيلة وخيارات البحث',
+              caption: 'كتالوج موجه للمسافر مع بحث بالكلمة المفتاحية والمدينة والفئة.',
+            },
+          ],
           links: [
             { label: 'عرض وثيقة متطلبات البرمجيات (114 صفحة)', href: esasSrsHref, external: true },
           ],
@@ -1080,14 +1245,16 @@ export const localizedContent: Record<Language, DashboardContent> = {
             'رتبت نقاط التحقق حسب أسوأ نتيجة عبر البذور قبل المتوسط، ثم تحققت على بذور غير مرئية: أفضل حلقة 5,120 أنبوبًا، ومتوسط خمس بذور محتجزة 400.',
           ],
           tags: ['التعلم المعزز', 'شبكات Q العميقة', 'PyTorch', 'تصميم التقييم'],
-          figure: {
-            src: flappyChartHref,
-            width: 1650,
-            height: 600,
-            alt: 'مخطط خطي لأدنى ومتوسط وأعلى نتيجة أنابيب عبر خطوات التدريب المجدولة، إذ يبقى الحد الأدنى منخفضًا بينما يرتفع الحد الأعلى',
-            caption:
-              'لماذا تُرتب نقاط التحقق حسب أسوأ بذرة: الحد الأعلى يتأرجح بشدة بينما الحد الأدنى بالكاد يتحرك.',
-          },
+          figures: [
+            {
+              src: flappyChartHref,
+              width: 1650,
+              height: 600,
+              alt: 'مخطط خطي لأدنى ومتوسط وأعلى نتيجة أنابيب عبر خطوات التدريب المجدولة، إذ يبقى الحد الأدنى منخفضًا بينما يرتفع الحد الأعلى',
+              caption:
+                'لماذا تُرتب نقاط التحقق حسب أسوأ بذرة: الحد الأعلى يتأرجح بشدة بينما الحد الأدنى بالكاد يتحرك.',
+            },
+          ],
           links: [{ label: 'عرض المستودع', href: links.flappyBird, external: true }],
         },
         {
@@ -1336,6 +1503,13 @@ export const localizedContent: Record<Language, DashboardContent> = {
       open: 'عرض بحجم أكبر',
       closeButton: 'إغلاق',
       closeAriaLabel: 'إغلاق الشكل المكبّر',
+      thumbnails: 'الصور المصغرة',
+      previousThumbnails: 'الصور المصغرة السابقة',
+      nextThumbnails: 'الصور المصغرة التالية',
+      previousImage: 'الصورة السابقة',
+      nextImage: 'الصورة التالية',
+      zoomIn: 'تكبير الصورة',
+      zoomOut: 'ملاءمة الصورة للنافذة',
     },
     externalLinkLabel: '(يفتح في علامة تبويب جديدة)',
     backToTop: 'العودة إلى الأعلى',
