@@ -58,9 +58,8 @@ export type ExperienceItem = {
 export type Project = {
   id?: string;
   name: string;
-  status: string;
+  status?: string;
   role?: string;
-  featured?: boolean;
   description: string;
   points: string[];
   tags: string[];
@@ -195,8 +194,7 @@ export type DashboardContent = {
     nextThumbnails: string;
     previousImage: string;
     nextImage: string;
-    zoomIn: string;
-    zoomOut: string;
+    imageControls: string;
   };
   externalLinkLabel: string;
   backToTop: string;
@@ -212,6 +210,7 @@ const onKithChartHref = `${import.meta.env.BASE_URL}projects/onkith-ood-comparis
 const flappyChartHref = `${import.meta.env.BASE_URL}projects/flappy-evaluation.webp`;
 const cellLeaderboardHref = `${import.meta.env.BASE_URL}projects/cell-segmentation-leaderboard.webp`;
 const mawhubMarkHref = `${import.meta.env.BASE_URL}experience/mawhub-mark.svg`;
+const makkahMunicipalityMarkHref = `${import.meta.env.BASE_URL}experience/makkah-municipality-emblem.svg`;
 const worldSkillsBadgeHref = `${import.meta.env.BASE_URL}experience/worldskills-badge.webp`;
 const worldSkillsPhotoHref = `${import.meta.env.BASE_URL}experience/worldskills-software-testing.webp`;
 const onKithPosterHref = `${import.meta.env.BASE_URL}projects/onkith-poster.pdf`;
@@ -325,7 +324,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     about: {
       title: 'About Me',
       paragraphs: [
-        'I work where software engineering and applied AI meet. As an AI Engineer at MawHub, I lead Cohort development and take its AI-assisted and client-facing features from product requirements through implementation and testing. Alongside that, I study Software Engineering at Umm Al-Qura University.',
+        'I work where software engineering and applied AI meet. As an AI Engineer at MawHub and Team Lead for Cohort, I guide development and take AI-assisted and client-facing features from requirements through implementation and testing. Alongside that, I study Software Engineering at Umm Al-Qura University.',
         'On the AI side, I care about the whole path from data and label design through training and evaluation to quantisation and measurement on the hardware a model will actually run on. Testing is the other half of how I work: after four months of preparation, I represented Saudi Arabia in Software Testing at WorldSkills Shanghai 2026. I would rather report a measured result than a hopeful one.',
       ],
     },
@@ -397,10 +396,10 @@ export const localizedContent: Record<Language, DashboardContent> = {
           role: 'AI Engineer',
           organization: 'MawHub',
           period: 'Sep 2026 to Present',
-          focus: 'Cohort development lead',
+          focus: 'Cohort Team Lead',
           brandMark: { src: mawhubMarkHref, alt: 'MawHub logo' },
           points: [
-            'Lead the Cohort development team and coordinate the implementation and review of product improvements.',
+            'Lead the Cohort team and coordinate development and review of product improvements.',
             'Work with product designers to bring approved public and client-facing experiences to the platform.',
             'Build tools that collect evidence of interns’ work and turn it into AI-assisted summaries for review.',
           ],
@@ -411,6 +410,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           role: 'Software Engineering Intern',
           organization: 'Makkah Municipality',
           period: 'Aug 2026 to Dec 2026',
+          brandMark: { src: makkahMunicipalityMarkHref, alt: 'Makkah Municipality emblem' },
           focus: 'Design, development and validation of a digital UAT platform',
           points: [
             'Designed and built the initial interactive HTML prototype and contributed to the platform’s UI and UX design.',
@@ -508,10 +508,10 @@ export const localizedContent: Record<Language, DashboardContent> = {
           id: 'project-cohort',
           name: 'MawHub Cohort',
           status: 'MawHub product | In active development',
-          role: 'Development team lead',
-          featured: true,
+          role: 'Team Lead',
+          brandMark: { src: mawhubMarkHref, alt: 'MawHub logo' },
           description:
-            'Cohort helps companies discover and evaluate Saudi interns through evidence of their work, skills and progress. I lead the team developing the platform.',
+            'Cohort helps companies discover and evaluate Saudi interns through evidence of their work, skills and progress. As Team Lead, I guide the platform’s development.',
           points: [
             'Lead development and implement approved page redesigns from our product designers.',
             'Automated collection of work evidence from GitHub, Plane and Figma.',
@@ -527,7 +527,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           id: 'project-makkah-uat',
           name: 'Makkah Digital User Acceptance Testing (UAT) Platform',
-          status: 'Internship team project | Version 1 submitted for review',
+          brandMark: { src: makkahMunicipalityMarkHref, alt: 'Makkah Municipality emblem' },
           description:
             'A centralized platform that helps municipal teams organize user acceptance testing, so they can check that digital services meet users’ needs before release.',
           points: [
@@ -550,7 +550,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           name: 'OnKith: Privacy-Preserving Edge AI',
           status: 'KAUST Academy team project | Benchmarked on Raspberry Pi 5',
           role: 'Privacy model, data, evaluation and deployment',
-          featured: true,
           description:
             'OnKith is a six-person KAUST Academy team project for privacy-preserving local voice processing: speech is transcribed and personal information is masked on the device, so private details never have to leave it. My track was the privacy model, from its data and evaluation design to the quantised artefact running on a Raspberry Pi 5.',
           points: [
@@ -594,7 +593,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           name: 'ESAS: Experience Saudi As a Saudi',
           status: 'Completed graduation project | Working prototype',
           role: 'Coordinator',
-          featured: true,
           description:
             'ESAS is a six-person graduation project for discovering authentic, locally curated Saudi tourism experiences: a three-role prototype for travellers, experience providers and administrators. I coordinated the team, owned the repository and much of the formal documentation, and contributed to both the backend and the frontend.',
           points: [
@@ -890,8 +888,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
       nextThumbnails: 'Next thumbnails',
       previousImage: 'Previous image',
       nextImage: 'Next image',
-      zoomIn: 'Zoom in',
-      zoomOut: 'Fit image',
+      imageControls: 'Image viewer. Press plus or minus to zoom, 0 to reset, and the arrow keys to pan while zoomed in.',
     },
     externalLinkLabel: '(opens in a new tab)',
     backToTop: 'Back to top',
@@ -942,7 +939,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     about: {
       title: 'نبذة عني',
       paragraphs: [
-        'أعمل حيث تلتقي هندسة البرمجيات بالذكاء الاصطناعي التطبيقي. بصفتي مهندس ذكاء اصطناعي في MawHub، أقود تطوير منصة Cohort وأعمل على ميزاتها المدعومة بالذكاء الاصطناعي والموجّهة للشركات، من تحديد المتطلبات إلى التنفيذ والاختبار. وإلى جانب ذلك أدرس هندسة البرمجيات في جامعة أم القرى.',
+        'أعمل حيث تلتقي هندسة البرمجيات بالذكاء الاصطناعي التطبيقي. بصفتي مهندس ذكاء اصطناعي في MawHub وقائد فريق Cohort، أقود تطوير المنصة وأعمل على ميزاتها المدعومة بالذكاء الاصطناعي والموجّهة للشركات، من تحديد المتطلبات إلى التنفيذ والاختبار. وإلى جانب ذلك أدرس هندسة البرمجيات في جامعة أم القرى.',
         'في جانب الذكاء الاصطناعي، يهمني المسار كاملًا: من تصميم البيانات والتسميات، مرورًا بالتدريب والتقييم، وصولًا إلى التكميم والقياس على الجهاز الذي سيعمل عليه النموذج فعلًا. والاختبار هو النصف الآخر من طريقة عملي: بعد أربعة أشهر من الاستعداد، مثّلت المملكة العربية السعودية في اختبار البرمجيات في WorldSkills Shanghai 2026. وأفضّل أن أعرض نتيجة مقيسة على نتيجة مأمولة.',
       ],
     },
@@ -1014,10 +1011,10 @@ export const localizedContent: Record<Language, DashboardContent> = {
           role: 'مهندس ذكاء اصطناعي',
           organization: 'MawHub',
           period: 'سبتمبر 2026 حتى الآن',
-          focus: 'قيادة تطوير منصة Cohort',
+          focus: 'قائد فريق Cohort',
           brandMark: { src: mawhubMarkHref, alt: 'شعار MawHub' },
           points: [
-            'أقود فريق تطوير Cohort وأنسّق تنفيذ تحسينات المنصة ومراجعتها.',
+            'أقود فريق Cohort وأنسّق تطوير تحسينات المنصة ومراجعتها.',
             'أتعاون مع مصممي المنتج لتنفيذ التصاميم المعتمدة للواجهات العامة وواجهات الشركات.',
             'أطوّر أدوات تجمع شواهد أعمال المتدربين وتلخّصها بمساعدة الذكاء الاصطناعي لتسهيل مراجعتها.',
           ],
@@ -1028,6 +1025,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           role: 'متدرب هندسة برمجيات',
           organization: 'أمانة العاصمة المقدسة',
           period: 'أغسطس 2026 إلى ديسمبر 2026',
+          brandMark: { src: makkahMunicipalityMarkHref, alt: 'شعار أمانة العاصمة المقدسة' },
           focus: 'تصميم وتطوير واختبار منصة رقمية لاختبار قبول المستخدم',
           points: [
             'صممت وطورت النموذج الأولي التفاعلي بلغة HTML، وأسهمت في تصميم واجهة المنصة وتجربة المستخدم.',
@@ -1125,10 +1123,10 @@ export const localizedContent: Record<Language, DashboardContent> = {
           id: 'project-cohort',
           name: 'MawHub Cohort',
           status: 'منتج MawHub | قيد التطوير',
-          role: 'قائد فريق التطوير',
-          featured: true,
+          role: 'قائد الفريق',
+          brandMark: { src: mawhubMarkHref, alt: 'شعار MawHub' },
           description:
-            'تساعد منصة Cohort الشركات على اكتشاف المتدربين السعوديين وتقييمهم من خلال شواهد على أعمالهم ومهاراتهم وتقدمهم المهني. أقود الفريق الذي يطوّر المنصة.',
+            'تساعد منصة Cohort الشركات على اكتشاف المتدربين السعوديين وتقييمهم من خلال شواهد على أعمالهم ومهاراتهم وتقدمهم المهني. بصفتي قائد الفريق، أتولّى قيادة تطوير المنصة.',
           points: [
             'أقود التطوير وأنفّذ التصاميم الجديدة المعتمدة التي أعدّها مصممو المنتج.',
             'أتمتُّ جمع شواهد العمل من GitHub وPlane وFigma.',
@@ -1144,7 +1142,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           id: 'project-makkah-uat',
           name: 'منصة مكة الرقمية لاختبار قبول المستخدم (UAT)',
-          status: 'مشروع جماعي خلال التدريب | قُدّم الإصدار الأول للمراجعة',
+          brandMark: { src: makkahMunicipalityMarkHref, alt: 'شعار أمانة العاصمة المقدسة' },
           description:
             'منصة مركزية تساعد فرق الأمانة على تنظيم اختبارات قبول المستخدم والتحقق من أن الخدمات الرقمية تلبي احتياجات المستخدمين قبل إطلاقها.',
           points: [
@@ -1167,7 +1165,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           name: 'OnKith: ذكاء اصطناعي طرفي يحفظ الخصوصية',
           status: 'مشروع جماعي في أكاديمية كاوست | جرى قياسه على Raspberry Pi 5',
           role: 'نموذج الخصوصية والبيانات والتقييم والنشر',
-          featured: true,
           description:
             'OnKith مشروع جماعي من ستة أعضاء في أكاديمية كاوست لمعالجة الصوت محليًا مع الحفاظ على الخصوصية: يُحوَّل الكلام إلى نص وتُخفى المعلومات الشخصية على الجهاز نفسه، فلا تحتاج التفاصيل الخاصة إلى مغادرته. كان مساري نموذج الخصوصية، من تصميم بياناته وتقييمه إلى النسخة المكممة التي تعمل على Raspberry Pi 5.',
           points: [
@@ -1211,7 +1208,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           name: 'ESAS: Experience Saudi As a Saudi',
           status: 'مشروع تخرج مكتمل | نموذج أولي عامل',
           role: 'منسق',
-          featured: true,
           description:
             'ESAS مشروع تخرج لفريق من ستة أعضاء لاكتشاف تجارب سياحية سعودية أصيلة ومنتقاة محليًا: نموذج أولي بثلاثة أدوار للمسافرين ومقدمي التجارب والمشرفين. نسقت الفريق، وتوليت المستودع وجزءًا كبيرًا من التوثيق الرسمي، وساهمت في الواجهتين الخلفية والأمامية.',
           points: [
@@ -1508,8 +1504,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
       nextThumbnails: 'الصور المصغرة التالية',
       previousImage: 'الصورة السابقة',
       nextImage: 'الصورة التالية',
-      zoomIn: 'تكبير الصورة',
-      zoomOut: 'ملاءمة الصورة للنافذة',
+      imageControls: 'عارض الصور. استخدم مفتاحي الجمع والطرح للتكبير والتصغير، ومفتاح الصفر لإعادة الضبط، ومفاتيح الأسهم للتحريك بعد التكبير.',
     },
     externalLinkLabel: '(يفتح في علامة تبويب جديدة)',
     backToTop: 'العودة إلى الأعلى',

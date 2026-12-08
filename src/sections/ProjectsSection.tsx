@@ -20,13 +20,9 @@ type ProjectCardProps = {
  */
 function ProjectCard({ project, roleLabel, externalLinkLabel, delay }: ProjectCardProps) {
   const isWide = Boolean(project.figures);
-  const classNames = [
-    'project-card',
-    isWide ? 'project-card--wide' : '',
-    project.featured ? 'project-card--featured' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const classNames = isWide ? 'project-card project-card--wide' : 'project-card';
+  const role = project.role && `${roleLabel}: ${project.role}`;
+  const metadata = [project.status, role].filter(Boolean).join(' · ');
 
   return (
     <Reveal as="article" id={project.id} delay={delay} className={classNames}>
@@ -42,10 +38,9 @@ function ProjectCard({ project, roleLabel, externalLinkLabel, delay }: ProjectCa
         ) : null}
         <div className="min-w-0">
           <h3 className="project-card-title type-title">{project.name}</h3>
-          <p dir="auto" className="localized-inline project-card-meta type-meta">
-            {project.status}
-            {project.role ? ` · ${roleLabel}: ${project.role}` : ''}
-          </p>
+          {metadata ? (
+            <p dir="auto" className="localized-inline project-card-meta type-meta">{metadata}</p>
+          ) : null}
         </div>
       </header>
 

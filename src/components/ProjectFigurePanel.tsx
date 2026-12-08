@@ -122,8 +122,8 @@ export function ProjectFigurePanel({ figures }: ProjectFigurePanelProps) {
         title={figure.caption}
         closeLabel={figureViewer.closeButton}
         closeAriaLabel={figureViewer.closeAriaLabel}
+        controlsLabel={figureViewer.imageControls}
         onClose={() => setIsEnlarged(false)}
-        zoom={isGallery ? { inLabel: figureViewer.zoomIn, outLabel: figureViewer.zoomOut } : undefined}
         navigation={isGallery ? {
           previousLabel: figureViewer.previousImage,
           nextLabel: figureViewer.nextImage,

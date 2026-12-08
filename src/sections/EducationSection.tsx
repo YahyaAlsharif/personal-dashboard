@@ -10,7 +10,7 @@ import type { Certificate } from '../data/content';
 export function EducationSection() {
   const [activeCertificate, setActiveCertificate] = useState<Certificate | null>(null);
   const { language } = useLanguage();
-  const { education } = localizedContent[language];
+  const { education, figureViewer } = localizedContent[language];
 
   return (
     <>
@@ -132,6 +132,7 @@ export function EducationSection() {
 
       <ImageViewerModal
         image={activeCertificate?.image ?? null}
+        controlsLabel={figureViewer.imageControls}
         title={activeCertificate?.title ?? ''}
         subtitle={
           activeCertificate
