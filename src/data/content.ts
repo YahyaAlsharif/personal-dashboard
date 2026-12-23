@@ -433,7 +433,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           brandMark: { src: kaustAcademyLogo, alt: 'KAUST Academy logo' },
           points: [
             'Owned the privacy-model track of a team project mentored by KAUST faculty and researchers: dataset and label design, training, evaluation methodology, failure analysis and model iteration for on-device PII detection.',
-            "Applied the internship's Edge AI and inference-optimisation work hands-on, carrying a transformer model from PyTorch training through ONNX export and INT8 quantisation to benchmarking on Raspberry Pi hardware.",
+            "Applied the internship’s edge AI and inference-optimisation work hands-on, carrying a transformer model from PyTorch training through ONNX export and INT8 quantisation to benchmarking on Raspberry Pi hardware.",
           ],
           tags: ['PyTorch', 'Transformers', 'ONNX Runtime', 'INT8', 'Raspberry Pi', 'Edge AI'],
           links: [
@@ -453,7 +453,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
             alt: 'WorldSkills Shanghai 2026 Software Testing credential badge',
           },
           points: [
-            "Selected as my college's candidate to train for the competition, then completed about four months of intensive preparation before representing Saudi Arabia in Shanghai.",
+            "Selected as my college’s candidate to train for the competition, then completed about four months of intensive preparation before representing Saudi Arabia in Shanghai.",
             'Tested unfamiliar systems against timed task specifications across API, web, mobile, performance and white-box testing.',
             'Worked with Postman and Newman for APIs, Selenium for the web, Appium for mobile, JMeter for performance and pytest for code-level tests.',
           ],
@@ -514,7 +514,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           id: 'project-cohort',
           name: 'MawHub Cohort',
-          status: 'MawHub product | In active development',
+          status: 'MawHub product · In active development',
           role: 'Team Lead',
           brandMark: { src: mawhubMarkHref, alt: 'MawHub logo' },
           description:
@@ -555,7 +555,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           id: 'project-onkith',
           name: 'OnKith: Privacy-Preserving Edge AI',
-          status: 'KAUST Academy team project | Benchmarked on Raspberry Pi 5',
+          status: 'KAUST Academy team project · Benchmarked on Raspberry Pi 5',
           role: 'Privacy model, data, evaluation and deployment',
           description:
             'OnKith is a six-person KAUST Academy team project for privacy-preserving local voice processing: speech is transcribed and personal information is masked on the device, so private details never have to leave it. My track was the privacy model, from its data and evaluation design to the quantised artefact running on a Raspberry Pi 5.',
@@ -592,7 +592,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           id: 'project-esas',
           name: 'ESAS: Experience Saudi As a Saudi',
-          status: 'Completed graduation project | Working prototype',
+          status: 'Completed graduation project · Working prototype',
           role: 'Coordinator',
           description:
             'ESAS is a six-person graduation project for discovering authentic, locally curated Saudi tourism experiences: a three-role prototype for travellers, experience providers and administrators. I coordinated the team, owned the repository and much of the formal documentation, and contributed to both the backend and the frontend.',
@@ -612,7 +612,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           name: 'Flappy Bird: Deep Reinforcement Learning',
           status: 'Independent project',
           description:
-            'A Dueling Double DQN with prioritised experience replay that learns Flappy Bird from a 12-feature state vector, trained entirely on CPU, with an evaluation protocol designed so a single lucky episode cannot win.',
+            'A Dueling Double DQN with prioritised experience replay that learns to play Flappy Bird from a 12-feature state vector, trained entirely on CPU, with an evaluation protocol designed so a single lucky episode cannot win.',
           tags: ['Reinforcement learning', 'Deep Q-Network', 'PyTorch', 'Evaluation design'],
           links: [{ label: 'View repository', href: links.flappyBird, external: true }],
         },
@@ -620,7 +620,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           name: 'XIAO IMU Gesture Recognition: TinyML',
           status: 'KAUST Academy coursework project',
           description:
-            'An end-to-end TinyML pipeline running on a Seeed XIAO nRF52840 Sense: capture labelled IMU gesture windows over serial, train a small 1D CNN, convert to TensorFlow Lite, and run inference on the microcontroller with nothing else in the loop.',
+            'An end-to-end TinyML pipeline for a Seeed XIAO nRF52840 Sense: capture labelled IMU gesture windows over serial, train a small 1D CNN, convert to TensorFlow Lite, and run inference on the microcontroller with nothing else in the loop.',
           tags: ['TinyML', 'TensorFlow Lite Micro', 'Embedded C++', '1D CNN'],
           links: [{ label: 'View repository', href: links.edgeAiProject, external: true }],
         },
@@ -640,7 +640,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           title: 'BSc Software Engineering',
           organization: 'Umm Al-Qura University',
-          period: 'Aug 2023 to Jun 2027 expected',
+          period: 'Aug 2023 to Jun 2027 (expected)',
           status: 'GPA 3.89 / 4.00',
           logoSrc: uquLogo,
           logoAlt: 'Umm Al-Qura University logo',
@@ -738,7 +738,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     cv: {
       title: 'CV',
-      cardText: 'One page, with the full record of experience, projects, education and skills.',
+      cardText: 'One page with my experience, projects, education and skills.',
       viewButton: 'View CV',
       downloadButton: 'Download CV',
       closeButton: 'Close',
@@ -900,7 +900,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         { label: 'عرض السيرة الذاتية', href: '#cv' },
         { label: 'الخبرة', href: '#experience' },
         { label: 'GitHub', href: links.github, external: true },
-        { label: 'لينكدإن', href: links.linkedin, external: true },
+        { label: 'LinkedIn', href: links.linkedin, external: true },
       ],
       view: {
         open: 'شاهد المنظر',
@@ -1096,7 +1096,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           id: 'project-cohort',
           name: 'MawHub Cohort',
-          status: 'منتج MawHub | قيد التطوير',
+          status: 'منتج MawHub · قيد التطوير',
           role: 'قائد الفريق',
           brandMark: { src: mawhubMarkHref, alt: 'شعار MawHub' },
           description:
@@ -1137,7 +1137,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           id: 'project-onkith',
           name: 'OnKith: ذكاء اصطناعي طرفي يحفظ الخصوصية',
-          status: 'مشروع جماعي في أكاديمية كاوست | جرى قياسه على Raspberry Pi 5',
+          status: 'مشروع جماعي في أكاديمية كاوست · قيس أداؤه على Raspberry Pi 5',
           role: 'نموذج الخصوصية والبيانات والتقييم والنشر',
           description:
             'OnKith مشروع جماعي من ستة أعضاء في أكاديمية كاوست لمعالجة الصوت محليًا مع الحفاظ على الخصوصية: يُحوَّل الكلام إلى نص وتُخفى المعلومات الشخصية على الجهاز نفسه، فلا تحتاج التفاصيل الخاصة إلى مغادرته. كان مساري نموذج الخصوصية، من تصميم بياناته وتقييمه إلى النسخة المكممة التي تعمل على Raspberry Pi 5.',
@@ -1174,10 +1174,10 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           id: 'project-esas',
           name: 'ESAS: Experience Saudi As a Saudi',
-          status: 'مشروع تخرج مكتمل | نموذج أولي عامل',
+          status: 'مشروع تخرج مكتمل · نموذج أولي عامل',
           role: 'منسق',
           description:
-            'ESAS مشروع تخرج لفريق من ستة أعضاء لاكتشاف تجارب سياحية سعودية أصيلة ومنتقاة محليًا: نموذج أولي بثلاثة أدوار للمسافرين ومقدمي التجارب والمشرفين. نسقت الفريق، وتوليت المستودع وجزءًا كبيرًا من التوثيق الرسمي، وساهمت في الواجهتين الخلفية والأمامية.',
+            'ESAS مشروع تخرج لفريق من ستة أعضاء لاكتشاف تجارب سياحية سعودية أصيلة ومنتقاة محليًا: نموذج أولي بثلاثة أدوار للمسافرين ومقدمي التجارب والمشرفين. نسقت الفريق، وتوليت المستودع وجزءًا كبيرًا من التوثيق الرسمي، وأسهمت في الواجهتين الخلفية والأمامية.',
           tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Flyway', 'JWT', 'Flutter', 'Docker'],
           figures: [
             {
@@ -1196,15 +1196,15 @@ export const localizedContent: Record<Language, DashboardContent> = {
           name: 'Flappy Bird: التعلم المعزز العميق',
           status: 'مشروع شخصي',
           description:
-            'نموذج Dueling Double DQN مع Prioritized Experience Replay يتعلم Flappy Bird من متجه حالة من 12 ميزة، دُرّب بالكامل على CPU، مع بروتوكول تقييم مصمم بحيث لا تحسم حلقة محظوظة واحدة النتيجة.',
+            'نموذج Dueling Double DQN مع Prioritized Experience Replay يتعلم لعب Flappy Bird من متجه حالة من 12 ميزة، دُرّب بالكامل على CPU، مع بروتوكول تقييم مصمم بحيث لا تحسم حلقة محظوظة واحدة النتيجة.',
           tags: ['التعلم المعزز', 'شبكات Q العميقة', 'PyTorch', 'تصميم التقييم'],
           links: [{ label: 'عرض المستودع', href: links.flappyBird, external: true }],
         },
         {
           name: 'التعرف على الإيماءات باستخدام IMU على XIAO: TinyML',
-          status: 'مشروع مقرر في أكاديمية كاوست',
+          status: 'مشروع ضمن مقرر في أكاديمية كاوست',
           description:
-            'مسار TinyML متكامل يعمل على Seeed XIAO nRF52840 Sense: يلتقط نوافذ إيماءات معنونة عبر المنفذ التسلسلي، ويدرب شبكة CNN أحادية الأبعاد صغيرة، ويحولها إلى TensorFlow Lite، ثم يشغّل الاستدلال على المتحكم الدقيق من دون أي جهاز آخر في الحلقة.',
+            'مسار TinyML متكامل للوحة Seeed XIAO nRF52840 Sense: يلتقط نوافذ إيماءات معنونة عبر المنفذ التسلسلي، ويدرب شبكة CNN أحادية الأبعاد صغيرة، ويحولها إلى TensorFlow Lite، ثم يشغّل الاستدلال على المتحكم الدقيق من دون أي جهاز آخر في الحلقة.',
           tags: ['TinyML', 'TensorFlow Lite Micro', 'Embedded C++', 'شبكة CNN أحادية الأبعاد'],
           links: [{ label: 'عرض المستودع', href: links.edgeAiProject, external: true }],
         },
@@ -1224,7 +1224,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           title: 'بكالوريوس هندسة البرمجيات',
           organization: 'جامعة أم القرى',
-          period: 'أغسطس 2023 إلى يونيو 2027 المتوقع',
+          period: 'أغسطس 2023 إلى يونيو 2027 (متوقع)',
           status: 'المعدل 3.89 من 4.00',
           logoSrc: uquLogo,
           logoAlt: 'شعار جامعة أم القرى',
@@ -1322,7 +1322,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     cv: {
       title: 'السيرة الذاتية',
-      cardText: 'صفحة واحدة تضم السجل الكامل للخبرة والمشاريع والتعليم والمهارات.',
+      cardText: 'صفحة واحدة تضم خبرتي ومشاريعي وتعليمي ومهاراتي.',
       viewButton: 'عرض السيرة الذاتية',
       downloadButton: 'تنزيل السيرة الذاتية',
       closeButton: 'إغلاق',
@@ -1360,7 +1360,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           title: 'إتمام تخصص الذكاء الاصطناعي في أكاديمية كاوست',
           description:
-            'تأملات في البرنامج الصيفي الختامي لمدة ثمانية أسابيع، وعرض OnKith وعملي في ذكاء الخصوصية في كاوست، والأشخاص الذين ساهموا في هذه الرحلة.',
+            'تأملات في البرنامج الصيفي الختامي لمدة ثمانية أسابيع، وعرض OnKith وعملي في ذكاء الخصوصية في كاوست، والأشخاص الذين أسهموا في هذه الرحلة.',
           embedUrl: links.embedGraduation,
           postUrl: links.postGraduation,
           iframeTitle: 'منشور LinkedIn عن إتمام تخصص الذكاء الاصطناعي في أكاديمية كاوست',
@@ -1408,7 +1408,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     contact: {
       title: 'التواصل',
-      lede: 'للفرص، أو التعاون، أو التحية المهنية.',
+      lede: 'للفرص، أو التعاون، أو لمجرد إلقاء التحية.',
       options: [
         {
           title: 'LinkedIn',
