@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import { CvViewerModal } from '../components/CvViewerModal';
 import { ExternalLink } from '../components/ExternalLink';
-import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { useLanguage } from '../context/useLanguage';
 import { localizedContent } from '../data/content';
@@ -23,7 +22,7 @@ export function CvSection() {
     <>
       <section id="cv" className="section !pt-0">
         <div className="page-container">
-          <Reveal as="div" className="cv-panel">
+          <div className="cv-panel">
             <SectionHeading title={cv.title} lede={cv.cardText} className="max-w-2xl" />
             <div className="flex flex-wrap gap-3">
               {/* Small screens open the PDF directly; the in-page viewer needs room. */}
@@ -66,7 +65,7 @@ export function CvSection() {
                 </span>
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

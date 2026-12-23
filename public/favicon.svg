@@ -1,25 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Yahya Alsharif site icon">
-  <defs>
-    <radialGradient id="favicon-bg" cx="34%" cy="24%" r="78%">
-      <stop offset="0" stop-color="#1e3438" />
-      <stop offset="0.46" stop-color="#071012" />
-      <stop offset="1" stop-color="#000000" />
-    </radialGradient>
-    <filter id="favicon-depth" x="-35%" y="-30%" width="170%" height="170%">
-      <feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.58" />
-      <feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#b8dfe1" flood-opacity="0.44" />
-    </filter>
-  </defs>
-  <circle cx="32" cy="32" r="30" fill="url(#favicon-bg)" />
-  <text
-    x="32"
-    y="45"
-    fill="#ffffff"
-    filter="url(#favicon-depth)"
-    font-family="Inter, Arial, Helvetica, sans-serif"
-    font-size="42"
-    font-weight="900"
-    letter-spacing="0"
-    text-anchor="middle"
-  >Y</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b4030" />
+  <g transform="translate(-113.2 38.2) scale(0.038)">
+    <path d="M4057 -476Q4057 -347 4004 -239Q3950 -131 3850 -66Q3750 0 3609 0H3555Q3526 0 3508 -29Q3489 -58 3489 -140Q3489 -221 3511 -248Q3533 -275 3555 -275H3609Q3651 -275 3708 -278Q3765 -281 3816 -289Q3867 -297 3890 -310Q3916 -324 3926 -340Q3937 -357 3937 -368Q3937 -394 3914 -420Q3890 -447 3859 -473Q3828 -499 3804 -522Q3781 -545 3781 -564Q3781 -575 3803 -626Q3825 -676 3858 -736Q3891 -796 3923 -836Q3953 -790 3984 -728Q4015 -667 4036 -601Q4057 -535 4057 -476Z" fill="#f2f5ee" />
+    <g fill="#ffb31a">
+      <path d="M1987 -785Q1987 -778 1969 -746Q1951 -713 1926 -674Q1901 -636 1878 -608Q1855 -579 1846 -579Q1842 -579 1813 -598Q1784 -617 1748 -643Q1713 -669 1686 -692Q1659 -714 1659 -721Q1659 -730 1678 -762Q1697 -795 1722 -834Q1748 -872 1770 -900Q1792 -929 1799 -929Q1807 -929 1836 -910Q1866 -890 1901 -864Q1936 -837 1962 -814Q1987 -792 1987 -785Z" transform="translate(3634 330) translate(-1823 754)" />
+      <path d="M1987 -785Q1987 -778 1969 -746Q1951 -713 1926 -674Q1901 -636 1878 -608Q1855 -579 1846 -579Q1842 -579 1813 -598Q1784 -617 1748 -643Q1713 -669 1686 -692Q1659 -714 1659 -721Q1659 -730 1678 -762Q1697 -795 1722 -834Q1748 -872 1770 -900Q1792 -929 1799 -929Q1807 -929 1836 -910Q1866 -890 1901 -864Q1936 -837 1962 -814Q1987 -792 1987 -785Z" transform="translate(3994 330) translate(-1823 754)" />
+    </g>
+  </g>
 </svg>

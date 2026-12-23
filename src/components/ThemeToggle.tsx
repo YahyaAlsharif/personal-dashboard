@@ -1,16 +1,17 @@
-type Theme = 'light' | 'dark';
+import { useSyncExternalStore } from 'react';
+
+import { readTheme, subscribeToTheme, toggleTheme } from './theme';
 
 type ThemeToggleProps = {
-  theme: Theme;
-  onToggle: () => void;
   labels: {
     switchToLight: string;
     switchToDark: string;
   };
 };
 
-export function ThemeToggle({ theme, onToggle, labels }: ThemeToggleProps) {
-  const isDark = theme === 'dark';
+export function ThemeToggle({ labels }: ThemeToggleProps) {
+  // The page is rendered in light at build time; the real theme takes over on hydration.
+  const isDark = useSyncExternalStore(subscribeToTheme, readTheme, () => 'light') === 'dark';
   const label = isDark ? labels.switchToLight : labels.switchToDark;
 
   return (
@@ -18,7 +19,7 @@ export function ThemeToggle({ theme, onToggle, labels }: ThemeToggleProps) {
       type="button"
       aria-label={label}
       title={label}
-      onClick={onToggle}
+      onClick={toggleTheme}
       className="icon-button relative overflow-hidden"
     >
       <svg

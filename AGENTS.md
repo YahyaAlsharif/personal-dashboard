@@ -10,7 +10,7 @@ It should be the portfolio other people want to copy. Craft is a requirement her
 
 ## Facts
 
-- **Content** lives in `src/data/content.ts`, once in English and once in Arabic. Change both in the same commit.
+- **Content** lives in `src/data/content.ts`, once in English and once in Arabic. Change both in the same commit. The text of the interactive pieces is in `src/data/play.ts`, titles and link cards in `src/data/meta.ts`.
 - **Claims must be true and checkable.** Numbers come from the project's own repository or report. Say which part was Yahya's in team work, and label unfinished work as unfinished.
 - **The CV** is `public/cv/yahya_alsharif_cv.pdf`. The page and the CV must not contradict each other.
 - **Images** have their source recorded in the `PROVENANCE.md` beside them.

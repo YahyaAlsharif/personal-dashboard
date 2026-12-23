@@ -26,3 +26,7 @@ Thumbnail and preview files use the same sources as their full-size counterparts
 The Cohort images preserve the public content in Yahya's signed-out captures.
 The UAT images show a local build using the application's synthetic demo fixtures.
 The OnKith photo copies contain no camera or location metadata.
+
+The OnKith sentences on the page (`recordings` in `src/data/play.ts`) are output of
+the released INT8 model on invented text, run locally on 23 December 2026. A
+sentence where it missed a number is not shown; the page says that it misses things.
