@@ -9,32 +9,26 @@ export const siteUrl = 'https://yahyaalsharif.github.io/personal-dashboard/';
  */
 export const googleVerification = 'HeveGmCAr3W7hbADvKRJqkJn2qBNSd3cXe29n1itIuQ';
 
-/** `title` and `description` are plain for search results; `card*` is what a shared link shows. */
+/** A shared link shows the same description as a search result, with `cardTitle` above it. */
 export const meta: Record<
   Language,
-  { title: string; description: string; cardTitle: string; cardDescription: string; cardAlt: string }
+  { title: string; description: string; cardTitle: string; cardAlt: string }
 > = {
   en: {
     title: 'Yahya Alsharif (يحيى الشريف) | AI Engineer at MawHub',
     description:
       'Yahya Alsharif is an AI Engineer and Cohort Team Lead at MawHub in Saudi Arabia, working on applied and edge AI, agents and software testing. Projects, experience and CV.',
-    cardTitle:
-      'Yahya Alsharif left the lights on.',
-    cardDescription:
-      'It is always night on the first screen, and Makkah is lit. Point at the city and its lamps flare up. Four buttons break the whole site. The AI engineering and the CV are the serious part.',
+    cardTitle: 'Yahya Alsharif | AI Engineer at MawHub',
     cardAlt:
-      'Makkah at night with its lamps lit, the Arabic name Yahya written as a round seal, and the words: I left the lights on for you.',
+      'Yahya Alsharif, AI Engineer at MawHub: his Arabic calligraphy logo and portrait in front of Makkah at night.',
   },
   ar: {
     title: 'يحيى الشريف | مهندس ذكاء اصطناعي في MawHub',
     description:
       'يحيى الشريف (Yahya Alsharif)، مهندس ذكاء اصطناعي وقائد فريق Cohort في MawHub. يعمل على الذكاء الاصطناعي التطبيقي والطرفي والوكلاء الأذكياء واختبار البرمجيات. المشاريع والخبرة والسيرة الذاتية.',
-    cardTitle:
-      'يحيى الشريف ترك الأنوار مضاءة.',
-    cardDescription:
-      'الليل دائم في الشاشة الأولى، ومكة مضيئة. مرّر المؤشر فوق المدينة فتتوهج مصابيحها، وأربعة أزرار تعطّل الموقع كله. أما الذكاء الاصطناعي والسيرة الذاتية فهما الجزء الجاد.',
+    cardTitle: 'يحيى الشريف | مهندس ذكاء اصطناعي في MawHub',
     cardAlt:
-      'مكة ليلًا ومصابيحها مضاءة، واسم يحيى مكتوب بخط عربي على شكل ختم دائري، مع عبارة: تركتُ لك الأنوار مضاءة.',
+      'يحيى الشريف، مهندس ذكاء اصطناعي في MawHub: شعار اسمه بالخط العربي وصورته أمام مكة ليلًا.',
   },
 };
 
@@ -66,7 +60,8 @@ const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quo
 export function renderHead(language: Language) {
   const page = meta[language];
   const url = siteUrl + (language === 'ar' ? 'ar/' : '');
-  const card = `${siteUrl}card-${language}.png`;
+  // Change the number when the picture changes: apps remember a shared picture by its address.
+  const card = `${siteUrl}card-${language}.png?v=2`;
   const named = (name: string, content: string) => `<meta name="${name}" content="${escape(content)}" />`;
   const property = (name: string, content: string) => `<meta property="${name}" content="${escape(content)}" />`;
 
@@ -85,7 +80,7 @@ export function renderHead(language: Language) {
     property('og:locale', language === 'ar' ? 'ar_SA' : 'en_US'),
     property('og:url', url),
     property('og:title', page.cardTitle),
-    property('og:description', page.cardDescription),
+    property('og:description', page.description),
     property('og:image', card),
     property('og:image:width', '1200'),
     property('og:image:height', '630'),
