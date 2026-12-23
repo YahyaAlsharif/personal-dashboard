@@ -10,7 +10,8 @@ import { useLanguage } from '../context/useLanguage';
 import { localizedContent, portraitSrc } from '../data/content';
 
 /**
- * The first screen belongs to Makkah at night. A pointer over the city brings up
+ * The first screen belongs to Makkah at night, in the light theme too, so it
+ * carries the dark tokens itself. A pointer over the city brings up
  * the lamps under it, and "See the view" clears everything else out of the way.
  */
 export function IntroSection() {
@@ -58,7 +59,7 @@ export function IntroSection() {
   }, [isViewing]);
 
   return (
-    <div className="intro-shell" data-viewing={isViewing || undefined} onPointerMove={moveLantern}>
+    <div className="intro-shell" data-theme="dark" data-viewing={isViewing || undefined} onPointerMove={moveLantern}>
       <div aria-hidden="true" className="intro-backdrop">
         <div className="intro-backdrop-lights">
           {renderVideo ? (

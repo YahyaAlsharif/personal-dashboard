@@ -10,7 +10,7 @@ It should be the portfolio other people want to copy. Craft is a requirement her
 
 ## The look
 
-Makkah at night: black, or white by day, never a tint. Gold is the lamps of the Grand Mosque and marks things (the dot after a heading, bullets, checks). Cyan is what can be clicked. Experience comes right after the first screen, and the page stays short: long detail folds away.
+Makkah at night: a black page, or a white one in light mode, never a tint. The first screen stays night in both; the footage is never inverted. Gold is the lamps of the Grand Mosque and marks things (the dot after a heading, bullets, checks). Cyan is what can be clicked. Experience comes right after the first screen, and the page stays short: cut detail, do not fold it.
 
 ## Facts
 

@@ -21,7 +21,7 @@ export const meta: Record<
     cardTitle:
       'Yahya Alsharif left the lights on.',
     cardDescription:
-      'It is always night on this page, and Makkah is lit. Point at the city and its lamps flare up. Four buttons break the whole site. The AI engineering and the CV are the serious part.',
+      'It is always night on the first screen, and Makkah is lit. Point at the city and its lamps flare up. Four buttons break the whole site. The AI engineering and the CV are the serious part.',
     cardAlt:
       'Makkah at night with its lamps lit, the Arabic name Yahya written as a round seal, and the words: I left the lights on for you.',
   },
@@ -32,7 +32,7 @@ export const meta: Record<
     cardTitle:
       'يحيى الشريف ترك الأنوار مضاءة.',
     cardDescription:
-      'الليل دائم في هذه الصفحة، ومكة مضيئة. مرّر المؤشر فوق المدينة فتتوهج مصابيحها، وأربعة أزرار تعطّل الموقع كله. أما الذكاء الاصطناعي والسيرة الذاتية فهما الجزء الجاد.',
+      'الليل دائم في الشاشة الأولى، ومكة مضيئة. مرّر المؤشر فوق المدينة فتتوهج مصابيحها، وأربعة أزرار تعطّل الموقع كله. أما الذكاء الاصطناعي والسيرة الذاتية فهما الجزء الجاد.',
     cardAlt:
       'مكة ليلًا ومصابيحها مضاءة، واسم يحيى مكتوب بخط عربي على شكل ختم دائري، مع عبارة: تركتُ لك الأنوار مضاءة.',
   },

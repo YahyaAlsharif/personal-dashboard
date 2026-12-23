@@ -72,7 +72,7 @@ export const playContent: Record<Language, PlayContent> = {
       choose: 'Choose a sentence',
       choices: ['A phone call', 'A booking', 'Nothing private'],
       source:
-        'Real output of the released 78.5 MiB model on sentences I made up, recorded and replayed. It is not perfect: it also misses things, and the numbers are below.',
+        'Real output of the released 78.5 MiB model on sentences I made up, recorded and replayed. It is not perfect: on unfamiliar text it covers about 84% of the private characters and misses the rest.',
     },
     selfTest: {
       title: 'WorldSkills Shanghai 2026',
@@ -112,7 +112,7 @@ export const playContent: Record<Language, PlayContent> = {
       choose: 'اختر جملة',
       choices: ['مكالمة هاتفية', 'حجز موعد', 'لا شيء خاص'],
       source:
-        'مخرجات حقيقية للنموذج المنشور بحجم 78.5 MiB على جمل ألّفتها، سُجّلت ويُعاد عرضها. والنموذج يعمل بالإنجليزية، وليس كاملًا: تفوته أشياء أيضًا، والأرقام في الأسفل.',
+        'مخرجات حقيقية للنموذج المنشور بحجم \u206678.5 MiB\u2069 على جمل ألّفتها، سُجّلت ويُعاد عرضها. والنموذج يعمل بالإنجليزية، وليس كاملًا: في النصوص غير المألوفة يغطي نحو 84% من المحارف الخاصة ويفوته الباقي.',
     },
     selfTest: {
       title: 'WorldSkills Shanghai 2026',

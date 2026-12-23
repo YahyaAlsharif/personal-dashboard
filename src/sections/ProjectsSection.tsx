@@ -1,5 +1,4 @@
 import { LinkRow } from '../components/LinkRow';
-import { PointList } from '../components/PointList';
 import { ProjectFigurePanel } from '../components/ProjectFigurePanel';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
@@ -11,23 +10,18 @@ import { OnKithDemo } from '../demos/OnKithDemo';
 type ProjectCardProps = {
   project: Project;
   roleLabel: string;
-  detailsLabel: string;
   externalLinkLabel: string;
   delay: number;
 };
 
-/** Short enough to read in place; everywhere else the details fold away. */
-const openDetails = ['project-cohort', 'project-makkah-uat'];
-
 /**
  * Named projects get a wide card with the story beside its evidence. The small
- * independent ones share a row and keep their evidence inside the details.
+ * independent ones share a row of equal cards.
  */
-function ProjectCard({ project, roleLabel, detailsLabel, externalLinkLabel, delay }: ProjectCardProps) {
+function ProjectCard({ project, roleLabel, externalLinkLabel, delay }: ProjectCardProps) {
   const isWide = Boolean(project.id);
   const role = project.role && `${roleLabel}: ${project.role}`;
   const metadata = [project.status, role].filter(Boolean).join(' · ');
-  const figures = project.figures ? <ProjectFigurePanel figures={project.figures} /> : null;
 
   return (
     <Reveal
@@ -56,19 +50,13 @@ function ProjectCard({ project, roleLabel, detailsLabel, externalLinkLabel, dela
         </header>
 
         <p className="project-card-description type-prose">{project.description}</p>
-        {project.id && openDetails.includes(project.id) ? (
-          <PointList points={project.points} />
-        ) : (
-          <details className="project-details">
-            <summary>{detailsLabel}</summary>
-            <ul className="point-list type-prose">
-              {project.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-            {isWide ? null : figures}
-          </details>
-        )}
+        {project.points ? (
+          <ul className="point-list type-prose">
+            {project.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        ) : null}
 
         <ul className="inline-list type-meta">
           {project.tags.map((tag) => (
@@ -81,7 +69,7 @@ function ProjectCard({ project, roleLabel, detailsLabel, externalLinkLabel, dela
           <LinkRow links={project.links} newTabLabel={externalLinkLabel} />
         ) : null}
       </div>
-      {isWide ? figures : null}
+      {project.figures ? <ProjectFigurePanel figures={project.figures} /> : null}
       {project.id === 'project-onkith' ? <OnKithDemo /> : null}
     </Reveal>
   );
@@ -104,7 +92,6 @@ export function ProjectsSection() {
               key={project.id ?? project.name}
               project={project}
               roleLabel={projects.roleLabel}
-              detailsLabel={projects.detailsLabel}
               externalLinkLabel={externalLinkLabel}
               delay={index * 60}
             />
@@ -116,7 +103,6 @@ export function ProjectsSection() {
                 key={project.name}
                 project={project}
                 roleLabel={projects.roleLabel}
-                detailsLabel={projects.detailsLabel}
                 externalLinkLabel={externalLinkLabel}
                 delay={index * 60}
               />

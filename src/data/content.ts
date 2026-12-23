@@ -60,7 +60,7 @@ export type Project = {
   status?: string;
   role?: string;
   description: string;
-  points: string[];
+  points?: string[];
   tags: string[];
   brandMark?: BrandMark;
   figures?: [ProjectFigure, ...ProjectFigure[]];
@@ -159,7 +159,6 @@ export type DashboardContent = {
     title: string;
     lede: string;
     roleLabel: string;
-    detailsLabel: string;
     items: Project[];
   };
   cv: {
@@ -200,8 +199,6 @@ export type DashboardContent = {
     nextImage: string;
     imageControls: string;
   };
-  /** The button that opens the points a phone leaves out. */
-  morePoints: (count: number) => string;
   externalLinkLabel: string;
   backToTop: string;
   copyright: (year: number) => string;
@@ -213,7 +210,6 @@ const esasHomeHref = `${import.meta.env.BASE_URL}projects/esas-home.webp`;
 const esasSrsHref = `${import.meta.env.BASE_URL}projects/esas-srs.pdf`;
 const onKithLogoHref = `${import.meta.env.BASE_URL}projects/onkith-logo.svg`;
 const onKithChartHref = `${import.meta.env.BASE_URL}projects/onkith-ood-comparison.webp`;
-const flappyChartHref = `${import.meta.env.BASE_URL}projects/flappy-evaluation.webp`;
 const cellLeaderboardHref = `${import.meta.env.BASE_URL}projects/cell-segmentation-leaderboard.webp`;
 const mawhubMarkHref = `${import.meta.env.BASE_URL}experience/mawhub-mark.svg`;
 const makkahMunicipalityMarkHref = `${import.meta.env.BASE_URL}experience/makkah-municipality-emblem.svg`;
@@ -422,8 +418,8 @@ export const localizedContent: Record<Language, DashboardContent> = {
             'Designed and built the initial interactive HTML prototype and contributed to the platform’s UI and UX design.',
             'Collaborated with the team on application development, integration and usability improvements.',
             'Explored AI-assisted test-case review through a separate prototype.',
-            'Tested desktop and mobile workflows in Arabic and English, checking usability and localization.',
-            'Helped stabilize Version 1 and submit it for stakeholder review and approval.',
+            'Tested desktop and mobile workflows in Arabic and English, checking usability and localisation.',
+            'Helped stabilise Version 1 and submit it for stakeholder review and approval.',
           ],
           tags: ['Prototyping', 'Bilingual UX', 'Software testing'],
           links: [{ label: 'View the UAT project', href: '#project-makkah-uat' }],
@@ -443,7 +439,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           links: [
             { label: 'Visit OnKith', href: links.onKith, external: true },
             { label: 'Project repository', href: links.onKithRepository, external: true },
-            { label: 'Read the full project', href: '#project-onkith' },
+            { label: 'View the OnKith project', href: '#project-onkith' },
           ],
         },
         {
@@ -512,9 +508,8 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     projects: {
       title: 'Projects',
-      lede: 'The work behind the summary, with the detail a technical reader would want.',
+      lede: 'Team products, models and personal experiments, with links to the work itself.',
       roleLabel: 'Role',
-      detailsLabel: 'What I did, in detail',
       items: [
         {
           id: 'project-cohort',
@@ -527,11 +522,11 @@ export const localizedContent: Record<Language, DashboardContent> = {
           points: [
             'Lead development and implement approved page redesigns from our product designers.',
             'Automated collection of work evidence from GitHub, Plane and Figma.',
-            'Developed an AI-assisted workflow with three specialized agents and a summarizer to turn work evidence into professional summaries.',
+            'Developed an AI-assisted workflow with three specialised agents and a summariser to turn work evidence into professional summaries.',
           ],
           tags: ['Talent discovery', 'Applied AI'],
           figures: [
-            galleryImage('cohort-home', 1590, 1298, 'Public Cohort homepage with a Saudi internship headline and a week-by-week work visualization', 'Public Cohort homepage and the cohort’s weekly work visualization.'),
+            galleryImage('cohort-home', 1590, 1298, 'Public Cohort homepage with a Saudi internship headline and a week-by-week work visualisation', 'Public Cohort homepage and the cohort’s weekly work visualisation.'),
             galleryImage('cohort-talent', 1565, 1173, 'Public Cohort talent directory with track filters and intern cards', 'Public talent directory, with work summaries and track filters.'),
           ],
           links: [{ label: 'Visit Cohort', href: links.cohort, external: true }],
@@ -541,11 +536,11 @@ export const localizedContent: Record<Language, DashboardContent> = {
           name: 'Makkah Digital User Acceptance Testing (UAT) Platform',
           brandMark: { src: makkahMunicipalityMarkHref, alt: 'Makkah Municipality emblem' },
           description:
-            'A centralized platform that helps municipal teams organize user acceptance testing, so they can check that digital services meet users’ needs before release.',
+            'A centralised platform that helps municipal teams organise user acceptance testing, so they can check that digital services meet users’ needs before release.',
           points: [
             'Built the initial interactive prototype and helped turn the team’s designs into a working bilingual platform.',
             'Contributed to implementation and integration, and validated workflows across desktop and mobile.',
-            'Helped stabilize Version 1 for submission and separately explored AI-assisted test-case review.',
+            'Helped stabilise Version 1 for submission and separately explored AI-assisted test-case review.',
           ],
           tags: ['User acceptance testing', 'Bilingual UX'],
           figures: [
@@ -564,12 +559,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           role: 'Privacy model, data, evaluation and deployment',
           description:
             'OnKith is a six-person KAUST Academy team project for privacy-preserving local voice processing: speech is transcribed and personal information is masked on the device, so private details never have to leave it. My track was the privacy model, from its data and evaluation design to the quantised artefact running on a Raspberry Pi 5.',
-          points: [
-            'Took the privacy model from a BiLSTM span baseline through TinyBERT-4 to DeBERTa-v3-xsmall, choosing the final backbone for out-of-distribution robustness rather than headline in-distribution F1.',
-            'Redesigned the data and evaluation strategy after TinyBERT failed out of distribution: a 31-entity privacy ontology over a 284,619-row English corpus with 2,088,335 labelled spans, leakage-aware splits, hard negatives and a frozen out-of-distribution benchmark scored only once.',
-            'On that frozen benchmark, moving to DeBERTa raised typed entity F1 from 0.46 to 0.62 and private-character recall from 0.32 to 0.84, and cut the hard-negative false-positive rate from 0.65 to 0.24.',
-            'Released the model as a 78.5 MiB INT8 ONNX artefact after tracing an apparent quantisation collapse to a span-decoding defect. On a 4 GB Raspberry Pi 5 it reaches 0.945 typed F1 at 62 ms median masking latency, inside a voice pipeline that runs faster than real time on average (mean RTF 0.63).',
-          ],
           tags: ['Privacy', 'PyTorch', 'TinyBERT', 'DeBERTa-v3', 'ONNX Runtime', 'INT8', 'Raspberry Pi 5'],
           brandMark: {
             src: onKithLogoHref,
@@ -607,12 +596,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           role: 'Coordinator',
           description:
             'ESAS is a six-person graduation project for discovering authentic, locally curated Saudi tourism experiences: a three-role prototype for travellers, experience providers and administrators. I coordinated the team, owned the repository and much of the formal documentation, and contributed to both the backend and the frontend.',
-          points: [
-            'Coordinated the team from concept through requirements, design and demonstration, and owned the GitHub repository, merge reviews and integration.',
-            'Wrote much of the Software Requirements Specification and the UML and BPMN design documentation for traveller, provider and administrator journeys.',
-            'Implemented backend and frontend features for catalogue browsing, role-based access, booking, and the provider and admin dashboards, on Java 21 with Spring Boot, PostgreSQL, Flyway, Spring Security with JWT, REST APIs, Flutter and Docker.',
-            'The prototype covers authentication and roles, catalogue filtering, experience details, cart and simulated checkout, bookings, wishlists, provider onboarding and submissions, admin approval and moderation, and an Arabic and English interface. Presented as a poster and live demo at INJAZ 2026.',
-          ],
           tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Flyway', 'JWT', 'Flutter', 'Docker'],
           figures: [
             {
@@ -630,22 +613,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           status: 'Independent project',
           description:
             'A Dueling Double DQN with prioritised experience replay that learns Flappy Bird from a 12-feature state vector, trained entirely on CPU, with an evaluation protocol designed so a single lucky episode cannot win.',
-          points: [
-            'Diagnosed instability in the first training run from its own evaluation history, where the mean score collapsed from 861 to 396 between consecutive checkpoints.',
-            'Rebuilt the procedure with Polyak averaging and exploration decay scaled to the training budget instead of a fixed step count.',
-            'Ranked checkpoints on worst-seed score before mean score, then confirmed on unseen seeds: best episode 5,120 pipes, five-seed holdout mean 400.',
-          ],
           tags: ['Reinforcement learning', 'Deep Q-Network', 'PyTorch', 'Evaluation design'],
-          figures: [
-            {
-              src: flappyChartHref,
-              width: 1650,
-              height: 600,
-              alt: 'Line chart of minimum, mean and maximum greedy pipe score across scheduled training transitions, with the minimum staying low while the maximum climbs',
-              caption:
-                'Why checkpoints are ranked on the worst seed: the maximum swings wildly while the minimum barely moves.',
-            },
-          ],
           links: [{ label: 'View repository', href: links.flappyBird, external: true }],
         },
         {
@@ -653,11 +621,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           status: 'KAUST Academy coursework project',
           description:
             'An end-to-end TinyML pipeline running on a Seeed XIAO nRF52840 Sense: capture labelled IMU gesture windows over serial, train a small 1D CNN, convert to TensorFlow Lite, and run inference on the microcontroller with nothing else in the loop.',
-          points: [
-            'Built two capture sketches: motion-triggered for active gestures and continuous for the idle class, which a threshold can never record.',
-            'Trained a 1D CNN over 119-sample, six-axis windows at about 100 Hz with a stratified held-out split and balanced class weights.',
-            'Deployed via TensorFlow Lite Micro in a 48 KB tensor arena, keeping normalisation byte-identical between training and firmware.',
-          ],
           tags: ['TinyML', 'TensorFlow Lite Micro', 'Embedded C++', '1D CNN'],
           links: [{ label: 'View repository', href: links.edgeAiProject, external: true }],
         },
@@ -666,10 +629,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           status: 'This site',
           description:
             'A bilingual English and Arabic portfolio built with React, TypeScript, Vite and Tailwind CSS, deployed as a static site on GitHub Pages.',
-          points: [
-            'Frontend only, with structured content files so the profile, experience, projects and skills stay in one place.',
-            'Both languages are rendered to plain HTML at build time, so search engines and link previews see the page without running it.',
-          ],
           tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
           links: [{ label: 'View repository', href: links.personalDashboard, external: true }],
         },
@@ -902,7 +861,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
       nextImage: 'Next image',
       imageControls: 'Image viewer. Press plus or minus to zoom, 0 to reset, and the arrow keys to pan while zoomed in.',
     },
-    morePoints: (count) => `${count} more`,
     externalLinkLabel: '(opens in a new tab)',
     backToTop: 'Back to top',
     copyright: (year) => `© ${year} Yahya Alsharif`,
@@ -1063,7 +1021,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           links: [
             { label: 'زيارة OnKith', href: links.onKith, external: true },
             { label: 'مستودع المشروع', href: links.onKithRepository, external: true },
-            { label: 'اقرأ تفاصيل المشروع', href: '#project-onkith' },
+            { label: 'عرض مشروع OnKith', href: '#project-onkith' },
           ],
         },
         {
@@ -1132,9 +1090,8 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     projects: {
       title: 'المشاريع',
-      lede: 'العمل الذي يقف خلف الملخص، بالتفصيل الذي يبحث عنه القارئ التقني.',
+      lede: 'منتجات جماعية ونماذج وتجارب شخصية، مع روابط إلى العمل نفسه.',
       roleLabel: 'الدور',
-      detailsLabel: 'ما قمت به بالتفصيل',
       items: [
         {
           id: 'project-cohort',
@@ -1184,12 +1141,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           role: 'نموذج الخصوصية والبيانات والتقييم والنشر',
           description:
             'OnKith مشروع جماعي من ستة أعضاء في أكاديمية كاوست لمعالجة الصوت محليًا مع الحفاظ على الخصوصية: يُحوَّل الكلام إلى نص وتُخفى المعلومات الشخصية على الجهاز نفسه، فلا تحتاج التفاصيل الخاصة إلى مغادرته. كان مساري نموذج الخصوصية، من تصميم بياناته وتقييمه إلى النسخة المكممة التي تعمل على Raspberry Pi 5.',
-          points: [
-            'طورت نموذج الخصوصية من نموذج BiLSTM أساسي لكشف الامتدادات، مرورًا بـ TinyBERT-4، وصولًا إلى DeBERTa-v3-xsmall، واخترت البنية النهائية لمتانتها خارج التوزيع لا لأعلى درجة F1 داخله.',
-            'أعدت تصميم استراتيجية البيانات والتقييم بعد إخفاق TinyBERT خارج التوزيع: تصنيف خصوصية من 31 كيانًا على مدونة إنجليزية من 284,619 صفًا و2,088,335 امتدادًا معنونًا، مع تقسيمات تمنع التسرب، وأمثلة سلبية صعبة، ومعيار ثابت خارج التوزيع لا يُقاس إلا مرة واحدة.',
-            'على ذلك المعيار الثابت، رفع الانتقال إلى DeBERTa مقياس F1 للكيانات المصنفة من 0.46 إلى 0.62، واستدعاء المحارف الخاصة من 0.32 إلى 0.84، وخفض معدل الإيجابيات الكاذبة في الأمثلة السلبية الصعبة من 0.65 إلى 0.24.',
-            'أصدرت النموذج بصيغة ONNX مكممة إلى INT8 بحجم 78.5 MiB بعد أن تتبعت انهيارًا ظاهريًا في التكميم إلى خلل في فك ترميز الامتدادات. وعلى Raspberry Pi 5 بذاكرة 4 GB بلغ 0.945 في F1 المصنف بوسيط زمن إخفاء 62 ms، ضمن مسار صوتي يعمل أسرع من الزمن الحقيقي في المتوسط (متوسط RTF يبلغ 0.63).',
-          ],
           tags: ['الخصوصية', 'PyTorch', 'TinyBERT', 'DeBERTa-v3', 'ONNX Runtime', 'INT8', 'Raspberry Pi 5'],
           brandMark: {
             src: onKithLogoHref,
@@ -1227,12 +1178,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           role: 'منسق',
           description:
             'ESAS مشروع تخرج لفريق من ستة أعضاء لاكتشاف تجارب سياحية سعودية أصيلة ومنتقاة محليًا: نموذج أولي بثلاثة أدوار للمسافرين ومقدمي التجارب والمشرفين. نسقت الفريق، وتوليت المستودع وجزءًا كبيرًا من التوثيق الرسمي، وساهمت في الواجهتين الخلفية والأمامية.',
-          points: [
-            'نسقت الفريق من الفكرة إلى المتطلبات والتصميم والعرض، وتوليت مستودع GitHub ومراجعات الدمج والتكامل.',
-            'كتبت جزءًا كبيرًا من وثيقة متطلبات البرمجيات ووثائق التصميم بـ UML وBPMN لرحلات المسافر ومقدم الخدمة والمشرف.',
-            'نفذت ميزات في الواجهتين الخلفية والأمامية لتصفح الكتالوج، والصلاحيات حسب الدور، والحجز، ولوحات مقدم الخدمة والمشرف، باستخدام Java 21 مع Spring Boot وPostgreSQL وFlyway وSpring Security مع JWT وواجهات REST وFlutter وDocker.',
-            'يشمل النموذج الأولي المصادقة والأدوار، وتصفية الكتالوج، وتفاصيل التجارب، والسلة والدفع المحاكى، والحجوزات، وقوائم الأمنيات، وتسجيل مقدمي الخدمة وتقديم تجاربهم، وموافقة المشرف والإشراف على المحتوى، وواجهة بالعربية والإنجليزية. وقُدّم ملصقًا وعرضًا مباشرًا في معرض INJAZ 2026.',
-          ],
           tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Flyway', 'JWT', 'Flutter', 'Docker'],
           figures: [
             {
@@ -1252,22 +1197,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           status: 'مشروع شخصي',
           description:
             'نموذج Dueling Double DQN مع Prioritized Experience Replay يتعلم Flappy Bird من متجه حالة من 12 ميزة، دُرّب بالكامل على CPU، مع بروتوكول تقييم مصمم بحيث لا تحسم حلقة محظوظة واحدة النتيجة.',
-          points: [
-            'شخّصت عدم الاستقرار في جولة التدريب الأولى من سجل تقييمها نفسه، إذ انخفض متوسط النقاط من 861 إلى 396 بين نقطتي تحقق متتاليتين.',
-            'أعدت بناء الإجراء بمتوسط Polyak، ومواءمة اضمحلال الاستكشاف مع ميزانية التدريب بدل عدد خطوات ثابت.',
-            'رتبت نقاط التحقق حسب أسوأ نتيجة عبر البذور قبل المتوسط، ثم تحققت على بذور غير مرئية: أفضل حلقة 5,120 أنبوبًا، ومتوسط خمس بذور محتجزة 400.',
-          ],
           tags: ['التعلم المعزز', 'شبكات Q العميقة', 'PyTorch', 'تصميم التقييم'],
-          figures: [
-            {
-              src: flappyChartHref,
-              width: 1650,
-              height: 600,
-              alt: 'مخطط خطي لأدنى ومتوسط وأعلى نتيجة أنابيب عبر خطوات التدريب المجدولة، إذ يبقى الحد الأدنى منخفضًا بينما يرتفع الحد الأعلى',
-              caption:
-                'لماذا تُرتب نقاط التحقق حسب أسوأ بذرة: الحد الأعلى يتأرجح بشدة بينما الحد الأدنى بالكاد يتحرك.',
-            },
-          ],
           links: [{ label: 'عرض المستودع', href: links.flappyBird, external: true }],
         },
         {
@@ -1275,11 +1205,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           status: 'مشروع مقرر في أكاديمية كاوست',
           description:
             'مسار TinyML متكامل يعمل على Seeed XIAO nRF52840 Sense: يلتقط نوافذ إيماءات معنونة عبر المنفذ التسلسلي، ويدرب شبكة CNN أحادية الأبعاد صغيرة، ويحولها إلى TensorFlow Lite، ثم يشغّل الاستدلال على المتحكم الدقيق من دون أي جهاز آخر في الحلقة.',
-          points: [
-            'بنيت مخططين للالتقاط: أحدهما يُفعّل بالحركة للإيماءات النشطة، والآخر مستمر لفئة الخمول التي لا يمكن لأي عتبة تسجيلها.',
-            'دربت شبكة CNN أحادية الأبعاد على نوافذ من 119 عينة وستة محاور بتردد يقارب 100 Hz، مع تقسيم محتجز طبقي وأوزان فئات متوازنة.',
-            'نشرت النموذج عبر TensorFlow Lite Micro ضمن مساحة بسعة 48 KB، مع إبقاء التطبيع متطابقًا على مستوى البايت بين التدريب والبرمجيات الثابتة.',
-          ],
           tags: ['TinyML', 'TensorFlow Lite Micro', 'Embedded C++', 'شبكة CNN أحادية الأبعاد'],
           links: [{ label: 'عرض المستودع', href: links.edgeAiProject, external: true }],
         },
@@ -1288,10 +1213,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
           status: 'هذا الموقع',
           description:
             'ملف أعمال ثنائي اللغة بالعربية والإنجليزية، بُني باستخدام React وTypeScript وVite وTailwind CSS، ونُشر كموقع ثابت على GitHub Pages.',
-          points: [
-            'واجهة أمامية فقط، مع ملفات محتوى منظمة تجمع الملف الشخصي والخبرة والمشاريع والمهارات في مكان واحد.',
-            'تُبنى اللغتان صفحات HTML كاملة قبل النشر، فتراها محركات البحث ومعاينات الروابط دون تشغيل الموقع.',
-          ],
           tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
           links: [{ label: 'عرض المستودع', href: links.personalDashboard, external: true }],
         },
@@ -1497,7 +1418,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
           external: true,
         },
         {
-          title: 'Email',
+          title: 'البريد الإلكتروني',
           description: 'أرسل رسالة مباشرة حول الفرص أو الأسئلة.',
           href: `mailto:${links.email}`,
           buttonText: 'إرسال بريد إلكتروني',
@@ -1523,7 +1444,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
       nextImage: 'الصورة التالية',
       imageControls: 'عارض الصور. استخدم مفتاحي الجمع والطرح للتكبير والتصغير، ومفتاح الصفر لإعادة الضبط، ومفاتيح الأسهم للتحريك بعد التكبير.',
     },
-    morePoints: () => 'المزيد',
     externalLinkLabel: '(يفتح في علامة تبويب جديدة)',
     backToTop: 'العودة إلى الأعلى',
     copyright: (year) => `© ${year} يحيى الشريف`,
