@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { ExternalLink } from '../components/ExternalLink';
+import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { useLanguage } from '../context/useLanguage';
 import { localizedContent } from '../data/content';
@@ -104,7 +105,7 @@ export function PostsSection() {
           </ol>
         </div>
 
-        <article id={activePostId} className="min-w-0">
+        <Reveal as="article" id={activePostId} delay={90} className="min-w-0">
           <div className="milestone-summary mb-5">
             <h3 className="type-title">{currentPost.title}</h3>
             <p className="mt-2 type-prose">{currentPost.description}</p>
@@ -218,7 +219,7 @@ export function PostsSection() {
               <div className="h-[32rem] sm:h-[36rem] lg:h-[38rem]" />
             )}
           </div>
-        </article>
+        </Reveal>
       </div>
     </section>
   );

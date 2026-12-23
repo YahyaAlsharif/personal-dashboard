@@ -1,5 +1,6 @@
 import kaustAcademyLogo from '../assets/education/kaust-academy-logo.jpg';
 import uquLogo from '../assets/education/uqu-logo.png';
+import portrait from '../assets/profile/portrait.webp';
 import type { Language } from '../context/language';
 
 export type LocalizedLink = {
@@ -122,6 +123,10 @@ export type DashboardContent = {
     profileLocation: string;
     profileAlt: string;
     links: LocalizedLink[];
+    video: {
+      pause: string;
+      play: string;
+    };
   };
   about: {
     title: string;
@@ -151,7 +156,6 @@ export type DashboardContent = {
     title: string;
     lede: string;
     roleLabel: string;
-    detailsLabel: string;
     items: Project[];
   };
   cv: {
@@ -226,7 +230,7 @@ const certificateImage = (slug: string, alt: string, width: number, height: numb
   height,
 });
 
-export const portraitSrc = `${import.meta.env.BASE_URL}yahya-alsharif.webp`;
+export const portraitSrc = portrait;
 
 const links = {
   cohort: 'https://cohort.mawhub.io/',
@@ -274,9 +278,6 @@ const links = {
     'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7439279422131589120?collapsed=1',
 };
 
-/** The other public profiles of the same person. */
-export const profileLinks = [links.linkedin, links.github, links.kaggle];
-
 export const localizedContent: Record<Language, DashboardContent> = {
   en: {
     header: {
@@ -287,8 +288,8 @@ export const localizedContent: Record<Language, DashboardContent> = {
       languageLabel: 'Language',
       nav: [
         { label: 'About', href: '#about' },
-        { label: 'Projects', href: '#projects' },
         { label: 'Experience', href: '#experience' },
+        { label: 'Projects', href: '#projects' },
         { label: 'Education', href: '#education' },
         { label: 'CV', href: '#cv' },
         { label: 'Contact', href: '#contact' },
@@ -303,28 +304,32 @@ export const localizedContent: Record<Language, DashboardContent> = {
       },
     },
     hero: {
-      title: 'I’m Yahya Alsharif.\nI build AI you can check.',
-      proof: 'AI Engineer / Cohort Team Lead at MawHub',
+      title: 'Hi, I’m Yahya Alsharif.',
+      proof: 'AI Engineer @ Mawhub | Software Engineering Student',
       intro:
-        'I take models and products from the data to the device they run on, and I measure before I claim. I represented Saudi Arabia in Software Testing at WorldSkills Shanghai 2026.',
+        'I build applied AI and software, from data, training and evaluation through edge deployment, testing and delivery. I represented Saudi Arabia in Software Testing at WorldSkills Shanghai 2026.',
       profileLocation: 'Makkah Region, Saudi Arabia',
       profileAlt: 'Professional headshot of Yahya Alsharif',
       links: [
         { label: 'View CV', href: '#cv' },
-        { label: 'See the work', href: '#projects' },
+        { label: 'Experience', href: '#experience' },
         { label: 'GitHub', href: links.github, external: true },
         { label: 'LinkedIn', href: links.linkedin, external: true },
       ],
+      video: {
+        pause: 'Pause background video',
+        play: 'Play background video',
+      },
     },
     about: {
-      title: 'About me',
+      title: 'About Me',
       paragraphs: [
         'I work where software engineering and applied AI meet. As an AI Engineer at MawHub and Team Lead for Cohort, I guide development and take AI-assisted and client-facing features from requirements through implementation and testing. Alongside that, I study Software Engineering at Umm Al-Qura University.',
         'On the AI side, I care about the whole path from data and label design through training and evaluation to quantisation and measurement on the hardware a model will actually run on. Testing is the other half of how I work: after four months of preparation, I represented Saudi Arabia in Software Testing at WorldSkills Shanghai 2026. I would rather report a measured result than a hopeful one.',
       ],
     },
     skills: {
-      title: 'Skills and tools',
+      title: 'Skills and Tools',
       groups: [
         {
           title: 'AI and Machine Learning',
@@ -375,7 +380,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           title: 'Engineering Practice',
           skills: [
-            'Team leadership',
+            'Technical leadership',
             'Code review',
             'Requirements engineering',
             'System modelling (UML and BPMN)',
@@ -389,16 +394,17 @@ export const localizedContent: Record<Language, DashboardContent> = {
       lede: 'AI engineering at MawHub, internships at Makkah Municipality and KAUST Academy, and competition in software testing and machine learning.',
       items: [
         {
-          role: 'AI Engineer / Cohort Team Lead',
+          role: 'AI Engineer',
           organization: 'MawHub',
           period: 'Sep 2026 to Present',
+          focus: 'Cohort Team Lead',
           brandMark: { src: mawhubMarkHref, alt: 'MawHub logo' },
           points: [
             'Lead the Cohort team and coordinate development and review of product improvements.',
             'Work with product designers to bring approved public and client-facing experiences to the platform.',
             'Build tools that collect evidence of interns’ work and turn it into AI-assisted summaries for review.',
           ],
-          tags: ['Team leadership', 'Applied AI', 'Product development'],
+          tags: ['Technical leadership', 'Applied AI', 'Product development'],
           links: [{ label: 'View the Cohort project', href: '#project-cohort' }],
         },
         {
@@ -498,7 +504,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
       title: 'Projects',
       lede: 'The work behind the summary, with the detail a technical reader would want.',
       roleLabel: 'Role',
-      detailsLabel: 'What I did, in detail',
       items: [
         {
           id: 'project-cohort',
@@ -651,8 +656,8 @@ export const localizedContent: Record<Language, DashboardContent> = {
           description:
             'A bilingual English and Arabic portfolio built with React, TypeScript, Vite and Tailwind CSS, deployed as a static site on GitHub Pages.',
           points: [
-            'The name at the top is a working piece of Arabic: every arrangement of its four dots is read back as letters, by touch, mouse or keyboard.',
-            'Both languages are rendered to plain HTML at build time, so search engines and link previews see the page without running it.',
+            'Frontend only, with structured content files so the profile, experience, projects and skills stay in one place.',
+            'Light and dark themes, responsive layout, CV and certificate previews, and accessible anchor navigation.',
           ],
           tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
           links: [{ label: 'View repository', href: links.personalDashboard, external: true }],
@@ -791,12 +796,12 @@ export const localizedContent: Record<Language, DashboardContent> = {
           iframeTitle: 'LinkedIn post about competing in Software Testing at WorldSkills Shanghai 2026',
         },
         {
-          title: 'Joining MawHub',
+          title: 'Joining Mawhub',
           description:
             'Joining MawHub, The Talent Hub, to apply what I have learned in AI and software engineering to a real-world product.',
           embedUrl: links.embedMawhub,
           postUrl: links.postMawhub,
-          iframeTitle: 'LinkedIn post about joining MawHub',
+          iframeTitle: 'LinkedIn post about joining Mawhub',
         },
         {
           title: 'Completing the KAUST Academy AI Specialization',
@@ -849,7 +854,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
       ],
     },
     contact: {
-      title: 'Say hello',
+      title: 'Contact',
       lede: 'For opportunities, collaboration, or a professional hello.',
       options: [
         {
@@ -899,8 +904,8 @@ export const localizedContent: Record<Language, DashboardContent> = {
       languageLabel: 'اللغة',
       nav: [
         { label: 'نبذة عني', href: '#about' },
-        { label: 'المشاريع', href: '#projects' },
         { label: 'الخبرة', href: '#experience' },
+        { label: 'المشاريع', href: '#projects' },
         { label: 'التعليم', href: '#education' },
         { label: 'السيرة الذاتية', href: '#cv' },
         { label: 'التواصل', href: '#contact' },
@@ -915,18 +920,22 @@ export const localizedContent: Record<Language, DashboardContent> = {
       },
     },
     hero: {
-      title: 'أنا يحيى الشريف.\nأبني ذكاءً اصطناعيًا يمكنك التحقق منه.',
-      proof: 'مهندس ذكاء اصطناعي / قائد فريق Cohort في MawHub',
+      title: 'مرحبًا، أنا يحيى الشريف.',
+      proof: 'مهندس ذكاء اصطناعي في Mawhub | طالب هندسة برمجيات',
       intro:
-        'آخذ النماذج والمنتجات من البيانات إلى الجهاز الذي تعمل عليه، وأقيس قبل أن أدّعي. ومثّلت المملكة العربية السعودية في اختبار البرمجيات في WorldSkills Shanghai 2026.',
+        'أبني حلولًا تطبيقية في الذكاء الاصطناعي والبرمجيات، من البيانات والتدريب والتقييم إلى النشر على الأجهزة الطرفية والاختبار والتسليم. ومثّلت المملكة العربية السعودية في اختبار البرمجيات في WorldSkills Shanghai 2026.',
       profileLocation: 'منطقة مكة المكرمة، المملكة العربية السعودية',
       profileAlt: 'صورة شخصية احترافية ليحيى الشريف',
       links: [
         { label: 'عرض السيرة الذاتية', href: '#cv' },
-        { label: 'شاهد أعمالي', href: '#projects' },
+        { label: 'الخبرة', href: '#experience' },
         { label: 'GitHub', href: links.github, external: true },
         { label: 'لينكدإن', href: links.linkedin, external: true },
       ],
+      video: {
+        pause: 'إيقاف فيديو الخلفية مؤقتًا',
+        play: 'تشغيل فيديو الخلفية',
+      },
     },
     about: {
       title: 'نبذة عني',
@@ -988,7 +997,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           title: 'الممارسات الهندسية',
           skills: [
-            'قيادة الفريق',
+            'القيادة التقنية',
             'مراجعة الشيفرة',
             'هندسة المتطلبات',
             'نمذجة الأنظمة (UML وBPMN)',
@@ -1002,16 +1011,17 @@ export const localizedContent: Record<Language, DashboardContent> = {
       lede: 'هندسة الذكاء الاصطناعي في MawHub، وتدريب لدى أمانة العاصمة المقدسة وأكاديمية كاوست، ومنافسات في اختبار البرمجيات وتعلم الآلة.',
       items: [
         {
-          role: 'مهندس ذكاء اصطناعي / قائد فريق Cohort',
+          role: 'مهندس ذكاء اصطناعي',
           organization: 'MawHub',
           period: 'سبتمبر 2026 حتى الآن',
+          focus: 'قائد فريق Cohort',
           brandMark: { src: mawhubMarkHref, alt: 'شعار MawHub' },
           points: [
             'أقود فريق Cohort وأنسّق تطوير تحسينات المنصة ومراجعتها.',
             'أتعاون مع مصممي المنتج لتنفيذ التصاميم المعتمدة للواجهات العامة وواجهات الشركات.',
             'أطوّر أدوات تجمع شواهد أعمال المتدربين وتلخّصها بمساعدة الذكاء الاصطناعي لتسهيل مراجعتها.',
           ],
-          tags: ['قيادة الفريق', 'الذكاء الاصطناعي التطبيقي', 'تطوير المنتجات'],
+          tags: ['القيادة التقنية', 'الذكاء الاصطناعي التطبيقي', 'تطوير المنتجات'],
           links: [{ label: 'عرض مشروع Cohort', href: '#project-cohort' }],
         },
         {
@@ -1111,7 +1121,6 @@ export const localizedContent: Record<Language, DashboardContent> = {
       title: 'المشاريع',
       lede: 'العمل الذي يقف خلف الملخص، بالتفصيل الذي يبحث عنه القارئ التقني.',
       roleLabel: 'الدور',
-      detailsLabel: 'ما قمت به بالتفصيل',
       items: [
         {
           id: 'project-cohort',
@@ -1266,8 +1275,8 @@ export const localizedContent: Record<Language, DashboardContent> = {
           description:
             'ملف أعمال ثنائي اللغة بالعربية والإنجليزية، بُني باستخدام React وTypeScript وVite وTailwind CSS، ونُشر كموقع ثابت على GitHub Pages.',
           points: [
-            'الاسم في الأعلى قطعة عربية تعمل فعلًا: كل ترتيب لنقاطه الأربع يُقرأ من جديد حروفًا، باللمس أو الفأرة أو لوحة المفاتيح.',
-            'تُبنى اللغتان صفحات HTML كاملة قبل النشر، فتراها محركات البحث ومعاينات الروابط دون تشغيل الموقع.',
+            'واجهة أمامية فقط، مع ملفات محتوى منظمة تجمع الملف الشخصي والخبرة والمشاريع والمهارات في مكان واحد.',
+            'وضعان فاتح وداكن، وتخطيط متجاوب، ومعاينة السيرة الذاتية والشهادات، وتنقل يمكن الوصول إليه.',
           ],
           tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
           links: [{ label: 'عرض المستودع', href: links.personalDashboard, external: true }],
@@ -1406,12 +1415,12 @@ export const localizedContent: Record<Language, DashboardContent> = {
           iframeTitle: 'منشور LinkedIn عن المنافسة في اختبار البرمجيات في WorldSkills Shanghai 2026',
         },
         {
-          title: 'الانضمام إلى MawHub',
+          title: 'الانضمام إلى Mawhub',
           description:
             'الانضمام إلى MawHub، The Talent Hub، لتطبيق ما تعلمته في الذكاء الاصطناعي وهندسة البرمجيات على منتج حقيقي.',
           embedUrl: links.embedMawhub,
           postUrl: links.postMawhub,
-          iframeTitle: 'منشور LinkedIn عن الانضمام إلى MawHub',
+          iframeTitle: 'منشور LinkedIn عن الانضمام إلى Mawhub',
         },
         {
           title: 'إتمام تخصص الذكاء الاصطناعي في أكاديمية كاوست',
@@ -1463,7 +1472,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
       ],
     },
     contact: {
-      title: 'سلّم عليّ',
+      title: 'التواصل',
       lede: 'للفرص، أو التعاون، أو التحية المهنية.',
       options: [
         {

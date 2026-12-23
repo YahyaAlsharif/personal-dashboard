@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { ImageViewerModal } from '../components/ImageViewerModal';
+import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { useLanguage } from '../context/useLanguage';
 import { localizedContent } from '../data/content';
@@ -18,8 +19,8 @@ export function EducationSection() {
           <SectionHeading title={education.title} />
 
           <div>
-            {education.items.map((item) => (
-              <article key={item.title} className="entry">
+            {education.items.map((item, index) => (
+              <Reveal as="article" key={item.title} delay={index * 60} className="entry">
                 <div className="entry-meta">
                   <img
                     src={item.logoSrc}
@@ -51,11 +52,11 @@ export function EducationSection() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-12 lg:mt-14">
+          <Reveal as="div" delay={120} className="mt-12 lg:mt-14">
             <h3 className="type-title">
               {education.certificatesTitle}
             </h3>
@@ -125,7 +126,7 @@ export function EducationSection() {
                 );
               })}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
 

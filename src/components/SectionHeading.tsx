@@ -1,4 +1,4 @@
-import { Dot } from './Dot';
+import { Reveal } from './Reveal';
 
 type SectionHeadingProps = {
   title: string;
@@ -9,11 +9,14 @@ type SectionHeadingProps = {
 export function SectionHeading({ title, lede, className = 'section-heading' }: SectionHeadingProps) {
   return (
     <div className={className}>
-      <h2 className="type-section">
+      <Reveal as="h2" className="type-section">
         {title}
-        <Dot />
-      </h2>
-      {lede ? <p className="section-lede type-lead">{lede}</p> : null}
+      </Reveal>
+      {lede ? (
+        <Reveal as="p" delay={90} className="section-lede type-lead">
+          {lede}
+        </Reveal>
+      ) : null}
     </div>
   );
 }

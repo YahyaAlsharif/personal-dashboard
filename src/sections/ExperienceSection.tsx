@@ -1,5 +1,6 @@
 import { LinkRow } from '../components/LinkRow';
 import { ProjectFigurePanel } from '../components/ProjectFigurePanel';
+import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { useLanguage } from '../context/useLanguage';
 import { localizedContent } from '../data/content';
@@ -14,8 +15,8 @@ export function ExperienceSection() {
         <SectionHeading title={experience.title} lede={experience.lede} />
 
         <div>
-          {experience.items.map((item) => (
-            <article key={item.role} className="entry">
+          {experience.items.map((item, index) => (
+            <Reveal as="article" key={item.role} delay={index * 60} className="entry">
               <div className="entry-meta">
                 {item.brandMark ? (
                   <img
@@ -63,7 +64,7 @@ export function ExperienceSection() {
                   ) : null}
                 </div>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

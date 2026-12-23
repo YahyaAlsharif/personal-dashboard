@@ -14,10 +14,8 @@ Live site: https://yahyaalsharif.github.io/personal-dashboard/
 - Vite
 - Tailwind CSS
 
-The project is frontend-only and static, with no backend, database or
-authentication. English lives at `/` and Arabic at `/ar/`; `npm run build`
-renders both to finished HTML (`scripts/prerender.mjs`) and writes the sitemap,
-so search engines and link previews can read the page without running it.
+The project is frontend-only and static. It does not use a backend, database,
+authentication, routing, or server-side logic.
 
 ## First-Time Setup
 
@@ -48,32 +46,24 @@ npm.cmd run build
 npm.cmd run lint
 ```
 
-## Titles, Descriptions and Link Cards
+## Social Preview Image
 
-Page titles, search descriptions, the text of shared links and the structured
-data are in `src/data/meta.ts`. To verify the site in Google Search Console,
-add it as a **URL prefix** property, choose the HTML tag method and put the code
-in `googleVerification` there.
+The public link-preview image is generated from the existing dashboard profile
+asset and saved at `public/social-preview.png`.
 
-The pictures shown with a shared link are `public/card-en.png` and
-`public/card-ar.png`. They are photographs of `scripts/social-card.html`. After
-changing it, start the dev server and take them again:
+Regenerate it after changing the profile image or social preview text:
 
-```bash
-CARD=http://localhost:5173/personal-dashboard/scripts/social-card.html
-chrome --headless --window-size=1200,630 --virtual-time-budget=2000 --screenshot="$PWD/public/card-en.png" "$CARD"
-chrome --headless --window-size=1200,630 --virtual-time-budget=2000 --screenshot="$PWD/public/card-ar.png" "$CARD?ar"
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\generate-social-preview.ps1
 ```
 
 ## Project Structure
 
 ```txt
 src/
-  assets/      fonts and logos
+  assets/      profile image and source assets
   components/  reusable UI components
-  data/        portfolio content, page metadata and the text of the interactive pieces
-  demos/       pieces a visitor can use: Cohort, OnKith and the page's own test
-  name/        the Arabic name: its strokes, its dots and how they are read back
+  data/        structured portfolio content
   sections/    one-page dashboard sections
   styles/      global Tailwind and theme styles
 public/
@@ -103,7 +93,9 @@ described above.
 The MIT License covers the source code. Media assets are not covered by it and
 keep their own terms:
 
-- The large name and the heading typefaces come from Scheherazade New and Gentium
-  Book Plus, under the SIL Open Font License (see `src/assets/fonts`).
+- The hero background video is *Nighttime View of Grand Mosque in Mecca* by
+  Mohammad Kheir, from [Pexels](https://www.pexels.com/video/nighttime-view-of-grand-mosque-in-mecca-35743721/),
+  used under the [Pexels License](https://www.pexels.com/license/). Attribution
+  is not required by that licence; it is given here voluntarily.
 - Personal material such as the profile photo, CV, and project documents remains
   the property of Yahya Alsharif and is not licensed for reuse.

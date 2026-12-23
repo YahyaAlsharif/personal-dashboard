@@ -1,50 +1,31 @@
-import type { ComponentType } from 'react';
-
 import { LinkRow } from '../components/LinkRow';
 import { ProjectFigurePanel } from '../components/ProjectFigurePanel';
+import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { useLanguage } from '../context/useLanguage';
 import { localizedContent } from '../data/content';
 import type { Project } from '../data/content';
-import { CohortDemo } from '../demos/CohortDemo';
-import { OnKithDemo } from '../demos/OnKithDemo';
-
-/** Projects a visitor can try right here, by project id. */
-const demos: Record<string, ComponentType> = {
-  'project-cohort': CohortDemo,
-  'project-onkith': OnKithDemo,
-};
 
 type ProjectCardProps = {
   project: Project;
   roleLabel: string;
-  detailsLabel: string;
   externalLinkLabel: string;
+  delay: number;
 };
 
 /**
  * Projects with visual evidence use a wide card: the summary sits beside the
  * detailed points and the figure spans the full width underneath, where charts
- * stay readable. Where there is something to try, that takes the place of the
- * points, which fold away below it. Projects without a figure stay compact.
+ * stay readable. Projects without a figure stay compact in a two-up row.
  */
-function ProjectCard({ project, roleLabel, detailsLabel, externalLinkLabel }: ProjectCardProps) {
+function ProjectCard({ project, roleLabel, externalLinkLabel, delay }: ProjectCardProps) {
   const isWide = Boolean(project.figures);
-  const Demo = project.id ? demos[project.id] : undefined;
   const classNames = isWide ? 'project-card project-card--wide' : 'project-card';
   const role = project.role && `${roleLabel}: ${project.role}`;
   const metadata = [project.status, role].filter(Boolean).join(' · ');
 
-  const points = (
-    <ul className="point-list type-prose">
-      {project.points.map((point) => (
-        <li key={point}>{point}</li>
-      ))}
-    </ul>
-  );
-
   return (
-    <article id={project.id} className={classNames}>
+    <Reveal as="article" id={project.id} delay={delay} className={classNames}>
       <header className="project-card-header">
         {project.brandMark ? (
           <img
@@ -71,21 +52,19 @@ function ProjectCard({ project, roleLabel, detailsLabel, externalLinkLabel }: Pr
           ) : null}
         </div>
 
-        {Demo ? <Demo /> : points}
+        <ul className="point-list type-prose">
+          {project.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
 
         {isWide ? null : (
           <ProjectCardLinks project={project} externalLinkLabel={externalLinkLabel} />
         )}
       </div>
 
-      {Demo ? (
-        <details className="project-details">
-          <summary>{detailsLabel}</summary>
-          {points}
-        </details>
-      ) : null}
       {project.figures ? <ProjectFigurePanel figures={project.figures} /> : null}
-    </article>
+    </Reveal>
   );
 }
 
@@ -114,10 +93,7 @@ function ProjectCardLinks({ project, externalLinkLabel }: ProjectCardLinksProps)
 export function ProjectsSection() {
   const { language } = useLanguage();
   const { projects, externalLinkLabel } = localizedContent[language];
-  // What can be tried comes first; the sort is stable, so the rest keeps its order.
-  const withEvidence = projects.items
-    .filter((project) => project.figures)
-    .sort((a, b) => Number((b.id ?? '') in demos) - Number((a.id ?? '') in demos));
+  const withEvidence = projects.items.filter((project) => project.figures);
   const compact = projects.items.filter((project) => !project.figures);
 
   return (
@@ -126,24 +102,24 @@ export function ProjectsSection() {
         <SectionHeading title={projects.title} lede={projects.lede} />
 
         <div className="project-stack">
-          {withEvidence.map((project) => (
+          {withEvidence.map((project, index) => (
             <ProjectCard
               key={project.id ?? project.name}
               project={project}
               roleLabel={projects.roleLabel}
-              detailsLabel={projects.detailsLabel}
               externalLinkLabel={externalLinkLabel}
+              delay={index * 60}
             />
           ))}
 
           <div className="project-pair">
-            {compact.map((project) => (
+            {compact.map((project, index) => (
               <ProjectCard
                 key={project.name}
                 project={project}
                 roleLabel={projects.roleLabel}
-              detailsLabel={projects.detailsLabel}
                 externalLinkLabel={externalLinkLabel}
+                delay={index * 60}
               />
             ))}
           </div>

@@ -6,9 +6,9 @@ export function SiteFooter() {
   const { backToTop, copyright } = localizedContent[language];
 
   return (
-    <footer className="site-footer on-field">
+    <footer className="site-footer">
       <div className="page-container site-footer-inner">
-        <p suppressHydrationWarning className="type-meta">{copyright(new Date().getFullYear())}</p>
+        <p className="type-meta">{copyright(new Date().getFullYear())}</p>
         <a href="#top" className="btn btn-secondary">
           <svg
             aria-hidden="true"
