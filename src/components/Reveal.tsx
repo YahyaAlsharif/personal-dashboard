@@ -18,9 +18,6 @@ type RevealStyle = CSSProperties & {
   '--reveal-delay'?: string;
 };
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 export function Reveal({
   as: Component = 'div',
   children,
@@ -30,7 +27,7 @@ export function Reveal({
   ...props
 }: RevealProps) {
   const elementRef = useRef<HTMLElement | null>(null);
-  const [hasRevealed, setHasRevealed] = useState(prefersReducedMotion);
+  const [hasRevealed, setHasRevealed] = useState(false);
 
   useEffect(() => {
     const element = elementRef.current;

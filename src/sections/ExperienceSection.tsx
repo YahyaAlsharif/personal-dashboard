@@ -1,4 +1,5 @@
 import { LinkRow } from '../components/LinkRow';
+import { PointList } from '../components/PointList';
 import { ProjectFigurePanel } from '../components/ProjectFigurePanel';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
@@ -36,19 +37,15 @@ export function ExperienceSection() {
                 </div>
               </div>
 
-              <div className="min-w-0">
-                <div className="entry-text">
+              <div className="entry-text">
                   <h3 className="type-title">{item.role}</h3>
                   <p className="entry-organization">{item.organization}</p>
                   {item.focus ? <p className="entry-focus type-prose">{item.focus}</p> : null}
 
-                  <ul className="entry-points point-list type-prose">
-                    {item.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                </div>
+                  <PointList points={item.points} className="entry-points" />
+              </div>
 
+              <div className="entry-rail">
                 {item.evidence ? <ProjectFigurePanel figures={[item.evidence]} /> : null}
 
                 <div className="entry-footer">

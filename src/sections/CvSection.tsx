@@ -21,7 +21,7 @@ export function CvSection() {
 
   return (
     <>
-      <section id="cv" className="section !pt-0">
+      <section id="cv" className="section cv-section">
         <div className="page-container">
           <Reveal as="div" className="cv-panel">
             <SectionHeading title={cv.title} lede={cv.cardText} className="max-w-2xl" />

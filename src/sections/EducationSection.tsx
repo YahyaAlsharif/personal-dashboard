@@ -18,7 +18,7 @@ export function EducationSection() {
         <div className="page-container">
           <SectionHeading title={education.title} />
 
-          <div>
+          <div className="degree-list">
             {education.items.map((item, index) => (
               <Reveal as="article" key={item.title} delay={index * 60} className="entry">
                 <div className="entry-meta">
@@ -56,7 +56,7 @@ export function EducationSection() {
             ))}
           </div>
 
-          <Reveal as="div" delay={120} className="mt-12 lg:mt-14">
+          <Reveal as="div" delay={120} className="mt-10">
             <h3 className="type-title">
               {education.certificatesTitle}
             </h3>

@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  The picture people see when the link is shared. To rebuild both, run the dev
+  server and photograph this page at 1200 by 630 (see the README):
+  /personal-dashboard/scripts/social-card.html      -> public/card-en.png
+  /personal-dashboard/scripts/social-card.html?ar   -> public/card-ar.png
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../src/assets/fonts/inter-latin-var.woff2'); }
+      @font-face { font-family: 'Noto Sans Arabic'; font-weight: 100 900; src: url('../src/assets/fonts/noto-sans-arabic-var.woff2'); unicode-range: U+0600-06FF; }
+      body { position: relative; width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #0a0a0a; color: #f5f5f5; font-family: Inter, 'Noto Sans Arabic', sans-serif; }
+      .city { position: absolute; left: 60px; top: -10px; width: 1210px; filter: brightness(1.75) contrast(1.12) saturate(1.35); }
+      .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0a0a0a 4%, rgb(10 10 10 / 0.72) 34%, transparent 62%), linear-gradient(180deg, transparent 70%, rgb(10 10 10 / 0.8)); }
+      svg { position: absolute; left: 60px; top: 52px; width: 132px; height: 132px; }
+      .line { position: absolute; left: 60px; top: 232px; width: 560px; margin: 0; font-size: 72px; font-weight: 680; line-height: 1.04; letter-spacing: -0.04em; }
+      .line::after { content: ''; display: inline-block; width: 0.24em; height: 0.24em; margin-inline-start: 0.12em; background: #ffb31a; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); rotate: -8deg; }
+      .who { position: absolute; left: 60px; bottom: 48px; margin: 0; font-size: 27px; font-weight: 600; line-height: 1.45; }
+      .who span { display: block; color: #ffc04d; }
+      [dir='rtl'] .city { left: 0; width: 1200px; top: 0; }
+      [dir='rtl'] .shade { background: linear-gradient(270deg, #0a0a0a 4%, rgb(10 10 10 / 0.72) 34%, transparent 62%), linear-gradient(180deg, transparent 70%, rgb(10 10 10 / 0.8)); }
+      [dir='rtl'] :is(svg, .line, .who) { left: auto; right: 60px; }
+      [dir='rtl'] .line { font-size: 66px; line-height: 1.4; letter-spacing: 0; }
+    </style>
+  </head>
+  <body>
+    <img class="city" src="/hero/makkah-clock-tower-poster.jpg" alt="" />
+    <div class="shade"></div>
+    <svg viewBox="0 0 1000 1000"></svg>
+    <p class="line">I left the lights on for you</p>
+    <p class="who">Yahya Alsharif<span>AI Engineer at MawHub</span></p>
+    <script type="module">
+      import { roundel, roundelDot, roundelDots } from '../src/components/calligraphy.ts';
+
+      document.querySelector('svg').innerHTML =
+        `<path fill="#f5f5f5" d="${roundel}"/>` +
+        roundelDots.map(([x, y]) => `<path fill="#ffb31a" d="${roundelDot}" transform="translate(${x} ${y}) rotate(-8)"/>`).join('');
+
+      if (location.search === '?ar') {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+        document.querySelector('.line').textContent = 'تركتُ لك الأنوار مضاءة';
+        document.querySelector('.who').innerHTML = 'يحيى الشريف<span>مهندس ذكاء اصطناعي في MawHub</span>';
+      }
+    </script>
+  </body>
+</html>

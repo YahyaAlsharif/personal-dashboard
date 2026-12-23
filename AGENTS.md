@@ -8,9 +8,13 @@ This page holds only what is specific to this repository. How to work, design an
 
 It should be the portfolio other people want to copy. Craft is a requirement here, and the design may be bold. It must still open fast, read clearly and let a recruiter find the CV, the experience and the contact links at once.
 
+## The look
+
+Makkah at night: black, or white by day, never a tint. Gold is the lamps of the Grand Mosque and marks things (the dot after a heading, bullets, checks). Cyan is what can be clicked. Experience comes right after the first screen, and the page stays short: long detail folds away.
+
 ## Facts
 
-- **Content** lives in `src/data/content.ts`, once in English and once in Arabic. Change both in the same commit.
+- **Content** lives in `src/data/content.ts`, once in English and once in Arabic. Change both in the same commit. The text of the interactive pieces is in `src/data/play.ts`, titles and link cards in `src/data/meta.ts`.
 - **Claims must be true and checkable.** Numbers come from the project's own repository or report. Say which part was Yahya's in team work, and label unfinished work as unfinished.
 - **The CV** is `public/cv/yahya_alsharif_cv.pdf`. The page and the CV must not contradict each other.
 - **Images** have their source recorded in the `PROVENANCE.md` beside them.

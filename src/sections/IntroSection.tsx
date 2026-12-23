@@ -1,44 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
 
+import { Dotted } from '../components/Dotted';
 import { ExternalLink } from '../components/ExternalLink';
+import { MakkahTime } from '../components/MakkahTime';
 import { Reveal } from '../components/Reveal';
+import { useMediaQuery } from '../components/useMediaQuery';
 import { useLanguage } from '../context/useLanguage';
 import { localizedContent, portraitSrc } from '../data/content';
 
-const shouldRenderHeroVideo = () =>
-  window.matchMedia('(min-width: 1024px)').matches &&
-  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /**
- * Hero and About share one grid. The portrait is a fixed part of the hero row:
- * it does not follow the page or travel into About.
+ * The first screen belongs to Makkah at night. A pointer over the city brings up
+ * the lamps under it, and "See the view" clears everything else out of the way.
  */
 export function IntroSection() {
-  const [renderVideo, setRenderVideo] = useState(shouldRenderHeroVideo);
+  const renderVideo = useMediaQuery('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
   const [isVideoPaused, setIsVideoPaused] = useState(false);
+  const [isViewing, setIsViewing] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const lanternRef = useRef<HTMLSpanElement>(null);
   const { language } = useLanguage();
-  const { hero, about, externalLinkLabel } = localizedContent[language];
+  const { hero, externalLinkLabel } = localizedContent[language];
   const heroVideoSrc = `${import.meta.env.BASE_URL}hero/makkah-clock-tower.mp4`;
   const heroPosterSrc = `${import.meta.env.BASE_URL}hero/makkah-clock-tower-poster.jpg`;
   const internalLinks = hero.links.filter((link) => !link.external);
   const externalLinks = hero.links.filter((link) => link.external);
-
-  useEffect(() => {
-    const viewportQuery = window.matchMedia('(min-width: 1024px)');
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updateVideoState = () => {
-      setRenderVideo(viewportQuery.matches && !motionQuery.matches);
-    };
-
-    viewportQuery.addEventListener('change', updateVideoState);
-    motionQuery.addEventListener('change', updateVideoState);
-
-    return () => {
-      viewportQuery.removeEventListener('change', updateVideoState);
-      motionQuery.removeEventListener('change', updateVideoState);
-    };
-  }, []);
 
   const toggleVideo = () => {
     const video = videoRef.current;
@@ -56,40 +42,58 @@ export function IntroSection() {
     }
   };
 
+  const moveLantern = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || !lanternRef.current) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    lanternRef.current.style.translate = `${event.clientX - box.left}px ${event.clientY - box.top}px`;
+  };
+
+  useEffect(() => {
+    if (!isViewing) return undefined;
+    const leave = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsViewing(false);
+    };
+    document.addEventListener('keydown', leave);
+    return () => document.removeEventListener('keydown', leave);
+  }, [isViewing]);
+
   return (
-    <div className="intro-shell">
+    <div className="intro-shell" data-viewing={isViewing || undefined} onPointerMove={moveLantern}>
       <div aria-hidden="true" className="intro-backdrop">
-        {renderVideo ? (
-          <video
-            ref={videoRef}
-            onPlay={() => setIsVideoPaused(false)}
-            onPause={() => setIsVideoPaused(true)}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={heroPosterSrc}
-            className="intro-backdrop-media"
-          >
-            <source src={heroVideoSrc} type="video/mp4" />
-          </video>
-        ) : (
-          <img
-            src={heroPosterSrc}
-            alt=""
-            width="1280"
-            height="720"
-            className="intro-backdrop-media"
-          />
-        )}
+        <div className="intro-backdrop-lights">
+          {renderVideo ? (
+            <video
+              ref={videoRef}
+              onPlay={() => setIsVideoPaused(false)}
+              onPause={() => setIsVideoPaused(true)}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={heroPosterSrc}
+              className="intro-backdrop-media"
+            >
+              <source src={heroVideoSrc} type="video/mp4" />
+            </video>
+          ) : (
+            <img
+              src={heroPosterSrc}
+              alt=""
+              width="1280"
+              height="720"
+              className="intro-backdrop-media"
+            />
+          )}
+        </div>
         <span className="intro-backdrop-veil" />
+        <span ref={lanternRef} className="intro-lantern" />
       </div>
 
       <div className="page-container intro-grid">
-        <section id="top" className="intro-hero">
+        <section id="top" className="intro-hero" inert={isViewing}>
           <Reveal as="h1" className="type-display">
-            {hero.title}
+            <Dotted>{hero.title}</Dotted>
           </Reveal>
           <Reveal as="p" delay={90} className="hero-role">
             <span dir="auto" className="localized-inline">
@@ -132,7 +136,7 @@ export function IntroSection() {
         </section>
 
         <Reveal as="div" delay={180} className="intro-portrait">
-          <figure className="profile-frame">
+          <figure className="profile-frame" inert={isViewing}>
             <img
               src={portraitSrc}
               alt={hero.profileAlt}
@@ -145,49 +149,46 @@ export function IntroSection() {
               <span dir="auto" className="localized-inline">
                 {hero.profileLocation}
               </span>
+              <MakkahTime />
             </figcaption>
           </figure>
-
-          {/* The looping backdrop runs longer than five seconds, so it can be paused (WCAG 2.2.2). */}
-          {renderVideo ? (
-            <button
-              type="button"
-              aria-label={isVideoPaused ? hero.video.play : hero.video.pause}
-              title={isVideoPaused ? hero.video.play : hero.video.pause}
-              onClick={toggleVideo}
-              className="icon-button hero-video-toggle"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="h-4 w-4"
-                fill="currentColor"
-              >
-                {isVideoPaused ? (
-                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
-                ) : (
-                  <>
-                    <rect x="6.5" y="5" width="4" height="14" rx="1" />
-                    <rect x="13.5" y="5" width="4" height="14" rx="1" />
-                  </>
-                )}
-              </svg>
-            </button>
-          ) : null}
         </Reveal>
+      </div>
 
-        <section id="about" className="intro-about">
-          <Reveal as="h2" className="type-section">
-            {about.title}
-          </Reveal>
-          <div className="intro-about-columns">
-            {about.paragraphs.map((paragraph, index) => (
-              <Reveal as="p" key={paragraph} delay={index * 90} className="type-lead">
-                {paragraph}
-              </Reveal>
-            ))}
-          </div>
-        </section>
+      <div className="page-container intro-controls">
+        <button
+          type="button"
+          onClick={() => setIsViewing(!isViewing)}
+          className="btn btn-secondary intro-view"
+        >
+          {isViewing ? hero.view.close : hero.view.open}
+        </button>
+        {/* The looping backdrop runs longer than five seconds, so it can be paused (WCAG 2.2.2). */}
+        {renderVideo ? (
+          <button
+            type="button"
+            aria-label={isVideoPaused ? hero.video.play : hero.video.pause}
+            title={isVideoPaused ? hero.video.play : hero.video.pause}
+            onClick={toggleVideo}
+            className="icon-button"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="currentColor"
+            >
+              {isVideoPaused ? (
+                <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+              ) : (
+                <>
+                  <rect x="6.5" y="5" width="4" height="14" rx="1" />
+                  <rect x="13.5" y="5" width="4" height="14" rx="1" />
+                </>
+              )}
+            </svg>
+          </button>
+        ) : null}
       </div>
     </div>
   );

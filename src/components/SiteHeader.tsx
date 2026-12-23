@@ -7,25 +7,19 @@ import { SiteLogo } from './SiteLogo';
 import { ThemeToggle } from './ThemeToggle';
 import { useActiveSection } from './useActiveSection';
 
-type Theme = 'light' | 'dark';
-
 type SiteHeaderProps = {
   header: DashboardContent['header'];
   language: Language;
   onLanguageChange: (language: Language) => void;
-  theme: Theme;
-  onThemeToggle: () => void;
 };
 
 /** Every section the page scrolls through, in order; only some appear in the nav. */
-const trackedSections = ['top', 'about', 'experience', 'projects', 'education', 'cv', 'posts', 'contact'];
+const trackedSections = ['top', 'experience', 'projects', 'self-test', 'education', 'about', 'cv', 'posts', 'contact'];
 
 export function SiteHeader({
   header,
   language,
   onLanguageChange,
-  theme,
-  onThemeToggle,
 }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
@@ -131,7 +125,7 @@ export function SiteHeader({
               onLanguageChange(nextLanguage);
             }}
           />
-          <ThemeToggle theme={theme} onToggle={onThemeToggle} labels={header.theme} />
+          <ThemeToggle labels={header.theme} />
           <button
             ref={menuToggleRef}
             type="button"

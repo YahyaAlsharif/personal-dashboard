@@ -3,72 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="HeveGmCAr3W7hbADvKRJqkJn2qBNSd3cXe29n1itIuQ" />
-    <meta
-      name="description"
-      content="Yahya Alsharif, AI Engineer at Mawhub and Software Engineering student at Umm Al-Qura University, working across applied AI, edge deployment, software engineering and software testing."
-    />
     <meta name="author" content="Yahya Alsharif" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
-    <link rel="shortcut icon" href="%BASE_URL%favicon.ico" />
-    <meta
-      property="og:title"
-      content="Yahya Alsharif | AI Engineer | Software Engineering Student"
-    />
-    <meta
-      property="og:description"
-      content="Yahya Alsharif's portfolio: AI engineering, applied and edge AI, software testing, projects, credentials, and professional milestones."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yahyaalsharif.github.io/personal-dashboard/" />
-    <meta
-      property="og:image"
-      content="https://yahyaalsharif.github.io/personal-dashboard/social-preview.png"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Yahya Alsharif portfolio preview with his headshot and the subtitle AI Engineer @ Mawhub, Software Engineering Student."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Yahya Alsharif | AI Engineer | Software Engineering Student"
-    />
-    <meta
-      name="twitter:description"
-      content="Yahya Alsharif's portfolio: AI engineering, applied and edge AI, software testing, projects, credentials, and professional milestones."
-    />
-    <meta
-      name="twitter:image"
-      content="https://yahyaalsharif.github.io/personal-dashboard/social-preview.png"
-    />
-    <title>Yahya Alsharif | AI Engineer | Software Engineering Student</title>
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <!--head-->
     <script>
-      // Apply the saved theme before first paint so a dark visit never flashes light.
+      // Apply the saved theme before first paint, so nothing flashes. Night is the
+      // default: the page opens on Makkah after dark.
       (function () {
-        var theme = 'light';
+        var theme = 'dark';
         try {
-          if (localStorage.getItem('theme') === 'dark') {
-            theme = 'dark';
+          if (localStorage.getItem('theme') === 'light') {
+            theme = 'light';
           }
         } catch (error) {
-          // Storage can be unavailable; the app falls back to light.
+          // Storage can be unavailable; the page stays dark.
         }
         document.documentElement.dataset.theme = theme;
-        if (theme === 'dark') {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0a0a0a');
+        if (theme === 'light') {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
         }
       })();
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--page--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

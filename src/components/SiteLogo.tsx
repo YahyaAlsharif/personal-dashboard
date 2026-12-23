@@ -1,24 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { roundel, roundelDot, roundelDots } from './calligraphy';
+
 type SiteLogoProps = {
   label: string;
 };
 
-/** Ring draw, Y flash, then a slow cool down. Matches the entrance keyframes. */
+/** Ring draw, name flash, then a slow cool down. Matches the entrance keyframes. */
 const ENTRANCE_MS = 4400;
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /**
- * The ring and the Y behave like two neon light sources.
- * On load the ring lights around the circle, the Y flashes once and then dims slowly.
- * Pointer or keyboard focus lights the ring only; activating the logo also lights the Y.
+ * يحيى as a roundel. The ring and the name behave like two neon light sources.
+ * On load the ring lights around the circle, the name flashes once and then dims slowly.
+ * Pointer or keyboard focus lights the ring only; activating the logo also lights the name.
  */
 export function SiteLogo({ label }: SiteLogoProps) {
-  const [isEntering, setIsEntering] = useState(() => !prefersReducedMotion());
+  const [isEntering, setIsEntering] = useState(true);
   const [ringLit, setRingLit] = useState(false);
-  const [yLit, setYLit] = useState(false);
+  const [nameLit, setNameLit] = useState(false);
   const isPointerInsideRef = useRef(false);
 
   useEffect(() => {
@@ -37,19 +36,19 @@ export function SiteLogo({ label }: SiteLogoProps) {
 
   const release = () => {
     setRingLit(false);
-    setYLit(false);
+    setNameLit(false);
   };
 
   const activate = () => {
     setIsEntering(false);
-    setYLit(true);
+    setNameLit(true);
   };
 
   const classNames = [
     'site-logo',
     isEntering ? 'is-entering' : '',
     ringLit ? 'is-ring-lit' : '',
-    yLit ? 'is-y-lit' : '',
+    nameLit ? 'is-name-lit' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -82,22 +81,13 @@ export function SiteLogo({ label }: SiteLogoProps) {
         }
       }}
     >
-      <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" className="site-logo-svg">
+      <svg viewBox="-80 -80 1160 1160" aria-hidden="true" focusable="false" className="site-logo-svg">
         {/* The ring is only a light source, so it stays invisible until an interaction lights it. */}
-        <circle className="site-logo-ring" cx="60" cy="60" r="50" pathLength={1} />
-        {/* The same Y as public/y-logo.svg, tinted so it stays readable in both themes. */}
-        <text
-          className="site-logo-y"
-          x="60"
-          y="82"
-          fontFamily="Inter, Arial, Helvetica, sans-serif"
-          fontSize="62"
-          fontWeight="900"
-          letterSpacing="0"
-          textAnchor="middle"
-        >
-          Y
-        </text>
+        <circle className="site-logo-ring" cx="500" cy="500" r="550" pathLength={1} />
+        <path className="site-logo-name" d={roundel} />
+        {roundelDots.map(([x, y]) => (
+          <path key={x} className="site-logo-dot" d={roundelDot} transform={`translate(${x} ${y}) rotate(-8)`} />
+        ))}
       </svg>
     </a>
   );

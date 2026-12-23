@@ -216,7 +216,7 @@ export function PostsSection() {
                 allowFullScreen
               />
             ) : (
-              <div className="h-[32rem] sm:h-[36rem] lg:h-[38rem]" />
+              <div className="h-[27rem] sm:h-[36rem] lg:h-[31rem]" />
             )}
           </div>
         </Reveal>

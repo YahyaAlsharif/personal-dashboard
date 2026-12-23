@@ -1,3 +1,4 @@
+import { Dotted } from './Dotted';
 import { Reveal } from './Reveal';
 
 type SectionHeadingProps = {
@@ -10,7 +11,7 @@ export function SectionHeading({ title, lede, className = 'section-heading' }: S
   return (
     <div className={className}>
       <Reveal as="h2" className="type-section">
-        {title}
+        <Dotted>{title}</Dotted>
       </Reveal>
       {lede ? (
         <Reveal as="p" delay={90} className="section-lede type-lead">

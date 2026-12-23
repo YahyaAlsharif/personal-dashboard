@@ -1,100 +1,97 @@
 import { LinkRow } from '../components/LinkRow';
+import { PointList } from '../components/PointList';
 import { ProjectFigurePanel } from '../components/ProjectFigurePanel';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { useLanguage } from '../context/useLanguage';
 import { localizedContent } from '../data/content';
 import type { Project } from '../data/content';
+import { OnKithDemo } from '../demos/OnKithDemo';
 
 type ProjectCardProps = {
   project: Project;
   roleLabel: string;
+  detailsLabel: string;
   externalLinkLabel: string;
   delay: number;
 };
 
+/** Short enough to read in place; everywhere else the details fold away. */
+const openDetails = ['project-cohort', 'project-makkah-uat'];
+
 /**
- * Projects with visual evidence use a wide card: the summary sits beside the
- * detailed points and the figure spans the full width underneath, where charts
- * stay readable. Projects without a figure stay compact in a two-up row.
+ * Named projects get a wide card with the story beside its evidence. The small
+ * independent ones share a row and keep their evidence inside the details.
  */
-function ProjectCard({ project, roleLabel, externalLinkLabel, delay }: ProjectCardProps) {
-  const isWide = Boolean(project.figures);
-  const classNames = isWide ? 'project-card project-card--wide' : 'project-card';
+function ProjectCard({ project, roleLabel, detailsLabel, externalLinkLabel, delay }: ProjectCardProps) {
+  const isWide = Boolean(project.id);
   const role = project.role && `${roleLabel}: ${project.role}`;
   const metadata = [project.status, role].filter(Boolean).join(' · ');
+  const figures = project.figures ? <ProjectFigurePanel figures={project.figures} /> : null;
 
   return (
-    <Reveal as="article" id={project.id} delay={delay} className={classNames}>
-      <header className="project-card-header">
-        {project.brandMark ? (
-          <img
-            src={project.brandMark.src}
-            alt={project.brandMark.alt}
-            width="40"
-            height="40"
-            className="project-brand-mark"
-          />
-        ) : null}
-        <div className="min-w-0">
-          <h3 className="project-card-title type-title">{project.name}</h3>
-          {metadata ? (
-            <p dir="auto" className="localized-inline project-card-meta type-meta">{metadata}</p>
+    <Reveal
+      as="article"
+      id={project.id}
+      delay={delay}
+      className={isWide ? 'project-card project-card--wide' : 'project-card'}
+    >
+      <div className="project-card-summary">
+        <header className="project-card-header">
+          {project.brandMark ? (
+            <img
+              src={project.brandMark.src}
+              alt={project.brandMark.alt}
+              width="40"
+              height="40"
+              className="project-brand-mark"
+            />
           ) : null}
-        </div>
-      </header>
+          <div className="min-w-0">
+            <h3 className="project-card-title type-title">{project.name}</h3>
+            {metadata ? (
+              <p dir="auto" className="localized-inline project-card-meta type-meta">{metadata}</p>
+            ) : null}
+          </div>
+        </header>
 
-      <div className="project-card-body">
-        <div className="project-card-summary">
-          <p className="project-card-description type-lead">{project.description}</p>
-          {isWide ? (
-            <ProjectCardLinks project={project} externalLinkLabel={externalLinkLabel} />
-          ) : null}
-        </div>
+        <p className="project-card-description type-prose">{project.description}</p>
+        {project.id && openDetails.includes(project.id) ? (
+          <PointList points={project.points} />
+        ) : (
+          <details className="project-details">
+            <summary>{detailsLabel}</summary>
+            <ul className="point-list type-prose">
+              {project.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            {isWide ? null : figures}
+          </details>
+        )}
 
-        <ul className="point-list type-prose">
-          {project.points.map((point) => (
-            <li key={point}>{point}</li>
+        <ul className="inline-list type-meta">
+          {project.tags.map((tag) => (
+            <li key={tag}>
+              <bdi>{tag}</bdi>
+            </li>
           ))}
         </ul>
-
-        {isWide ? null : (
-          <ProjectCardLinks project={project} externalLinkLabel={externalLinkLabel} />
-        )}
+        {project.links?.length ? (
+          <LinkRow links={project.links} newTabLabel={externalLinkLabel} />
+        ) : null}
       </div>
-
-      {project.figures ? <ProjectFigurePanel figures={project.figures} /> : null}
+      {isWide ? figures : null}
+      {project.id === 'project-onkith' ? <OnKithDemo /> : null}
     </Reveal>
-  );
-}
-
-type ProjectCardLinksProps = {
-  project: Project;
-  externalLinkLabel: string;
-};
-
-function ProjectCardLinks({ project, externalLinkLabel }: ProjectCardLinksProps) {
-  return (
-    <div className="grid gap-3.5">
-      <ul className="inline-list type-meta">
-        {project.tags.map((tag) => (
-          <li key={tag}>
-            <bdi>{tag}</bdi>
-          </li>
-        ))}
-      </ul>
-      {project.links?.length ? (
-        <LinkRow links={project.links} newTabLabel={externalLinkLabel} />
-      ) : null}
-    </div>
   );
 }
 
 export function ProjectsSection() {
   const { language } = useLanguage();
   const { projects, externalLinkLabel } = localizedContent[language];
-  const withEvidence = projects.items.filter((project) => project.figures);
-  const compact = projects.items.filter((project) => !project.figures);
+  const featured = projects.items.filter((project) => project.id);
+  const independent = projects.items.filter((project) => !project.id);
 
   return (
     <section id="projects" className="section section-band">
@@ -102,22 +99,24 @@ export function ProjectsSection() {
         <SectionHeading title={projects.title} lede={projects.lede} />
 
         <div className="project-stack">
-          {withEvidence.map((project, index) => (
+          {featured.map((project, index) => (
             <ProjectCard
               key={project.id ?? project.name}
               project={project}
               roleLabel={projects.roleLabel}
+              detailsLabel={projects.detailsLabel}
               externalLinkLabel={externalLinkLabel}
               delay={index * 60}
             />
           ))}
 
-          <div className="project-pair">
-            {compact.map((project, index) => (
+          <div className="project-row">
+            {independent.map((project, index) => (
               <ProjectCard
                 key={project.name}
                 project={project}
                 roleLabel={projects.roleLabel}
+                detailsLabel={projects.detailsLabel}
                 externalLinkLabel={externalLinkLabel}
                 delay={index * 60}
               />
