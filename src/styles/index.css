@@ -1233,6 +1233,15 @@ html[data-theme='dark'] .intro-backdrop-lights {
   .project-card--wide .demo {
     grid-column: 1 / -1;
   }
+
+  /* Its only picture is a wide, short strip, unreadable in half a card. */
+  #project-esas {
+    display: block;
+  }
+
+  #project-esas .evidence-figure {
+    margin-block-start: 1.75rem;
+  }
 }
 
 /* ---------------------------------------------------------------
