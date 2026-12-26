@@ -761,7 +761,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
       unavailable: 'This LinkedIn post could not be shown here.',
       items: [
         {
-          title: 'Completing my training at Makkah Municipality',
+          title: 'Completing my cooperative training at Makkah Municipality',
           description:
             'Building the first version of a bilingual user acceptance testing platform with the team, and what a separate experiment with a locally run AI reviewer taught me about which comments are worth making.',
           embedUrl: links.embedMakkahTraining,
@@ -1355,7 +1355,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
         {
           title: 'إتمام التدريب التعاوني في أمانة العاصمة المقدسة',
           description:
-            'بناء الإصدار الأول من منصة ثنائية اللغة لاختبار قبول المستخدم مع الفريق، وما تعلمته من تجربة منفصلة لمراجع ذكي يعمل محليًا عن الملاحظات التي تستحق أن تُقال.',
+            'بناء الإصدار الأول من منصة ثنائية اللغة لاختبار قبول المستخدم مع الفريق، وما تعلمته عن الملاحظات التي تستحق أن تُقال من تجربة منفصلة لمراجع ذكي يعمل محليًا.',
           embedUrl: links.embedMakkahTraining,
           postUrl: links.postMakkahTraining,
           iframeTitle: 'منشور LinkedIn عن إتمام التدريب التعاوني في أمانة العاصمة المقدسة',
