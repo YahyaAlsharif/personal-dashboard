@@ -254,6 +254,7 @@ const links = {
     'https://www.kaggle.com/code/ghostylicious/3rd-place-object-centric-convnext-unet-distance',
   kaggleInpaintingRepository: 'https://github.com/YahyaAlsharif/Kaggle_inpainting_comp',
   kaggleInpainting: 'https://www.kaggle.com/code/ghostylicious/mi-gan-inpainting-comp-03',
+  postMakkahTraining: 'https://www.linkedin.com/feed/update/urn:li:share:7542691202001817600',
   postWorldSkills: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7511493575872823296',
   postMawhub: 'https://www.linkedin.com/feed/update/urn:li:share:7505719217787187200',
   postGraduation: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7502789692703272960',
@@ -262,6 +263,8 @@ const links = {
   postSummerSchool: 'https://www.linkedin.com/feed/update/urn:li:share:7479585722992226305',
   postEsas: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7470469804227932160',
   postKaust: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7439279422131589120',
+  embedMakkahTraining:
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:7542691202001817600?collapsed=1',
   embedWorldSkills:
     'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7511493575872823296?collapsed=1',
   embedMawhub:
@@ -757,6 +760,14 @@ export const localizedContent: Record<Language, DashboardContent> = {
       loading: 'Loading the LinkedIn post…',
       unavailable: 'This LinkedIn post could not be shown here.',
       items: [
+        {
+          title: 'Completing my training at Makkah Municipality',
+          description:
+            'Building the first version of a bilingual user acceptance testing platform with the team, and what a separate experiment with a locally run AI reviewer taught me about which comments are worth making.',
+          embedUrl: links.embedMakkahTraining,
+          postUrl: links.postMakkahTraining,
+          iframeTitle: 'LinkedIn post about completing my cooperative training at Makkah Municipality',
+        },
         {
           title: 'Representing Saudi Arabia at WorldSkills Shanghai 2026',
           description:
@@ -1341,6 +1352,14 @@ export const localizedContent: Record<Language, DashboardContent> = {
       loading: 'جارٍ تحميل منشور LinkedIn…',
       unavailable: 'تعذّر عرض منشور LinkedIn هنا.',
       items: [
+        {
+          title: 'إتمام التدريب التعاوني في أمانة العاصمة المقدسة',
+          description:
+            'بناء الإصدار الأول من منصة ثنائية اللغة لاختبار قبول المستخدم مع الفريق، وما تعلمته من تجربة منفصلة لمراجع ذكي يعمل محليًا عن الملاحظات التي تستحق أن تُقال.',
+          embedUrl: links.embedMakkahTraining,
+          postUrl: links.postMakkahTraining,
+          iframeTitle: 'منشور LinkedIn عن إتمام التدريب التعاوني في أمانة العاصمة المقدسة',
+        },
         {
           title: 'تمثيل المملكة العربية السعودية في WorldSkills Shanghai 2026',
           description:
