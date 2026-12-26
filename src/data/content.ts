@@ -313,7 +313,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     hero: {
       title: 'Hi, I’m Yahya Alsharif',
-      proof: 'AI Engineer / Cohort Team Lead at MawHub',
+      proof: 'AI Engineer | Cohort Team Lead at MawHub',
       intro:
         'I build applied AI and software, from data, training and evaluation through edge deployment, testing and delivery. I represented Saudi Arabia in Software Testing at WorldSkills Shanghai 2026.',
       profileLocation: 'Makkah Region, Saudi Arabia',
@@ -396,7 +396,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
       lede: 'AI engineering at MawHub, internships at Makkah Municipality and KAUST Academy, and competition in software testing and machine learning.',
       items: [
         {
-          role: 'AI Engineer / Cohort Team Lead',
+          role: 'AI Engineer | Cohort Team Lead',
           organization: 'MawHub',
           period: 'Sep 2026 to Present',
           brandMark: { src: mawhubMarkHref, alt: 'MawHub logo' },
@@ -902,7 +902,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
     },
     hero: {
       title: 'مرحبًا، أنا يحيى الشريف',
-      proof: 'مهندس ذكاء اصطناعي / قائد فريق Cohort في MawHub',
+      proof: 'مهندس ذكاء اصطناعي | قائد فريق Cohort في MawHub',
       intro:
         'أبني حلولًا تطبيقية في الذكاء الاصطناعي والبرمجيات، من البيانات والتدريب والتقييم إلى النشر على الأجهزة الطرفية والاختبار والتسليم. ومثّلت المملكة العربية السعودية في اختبار البرمجيات في WorldSkills Shanghai 2026.',
       profileLocation: 'منطقة مكة المكرمة، المملكة العربية السعودية',
@@ -986,7 +986,7 @@ export const localizedContent: Record<Language, DashboardContent> = {
       lede: 'هندسة الذكاء الاصطناعي في MawHub، وتدريب لدى أمانة العاصمة المقدسة وأكاديمية كاوست، ومنافسات في اختبار البرمجيات وتعلم الآلة.',
       items: [
         {
-          role: 'مهندس ذكاء اصطناعي / قائد فريق Cohort',
+          role: 'مهندس ذكاء اصطناعي | قائد فريق Cohort',
           organization: 'MawHub',
           period: 'سبتمبر 2026 حتى الآن',
           brandMark: { src: mawhubMarkHref, alt: 'شعار MawHub' },

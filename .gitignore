@@ -36,3 +36,6 @@ docs/
 *~
 .DS_Store
 Thumbs.db
+
+# Thumbnail for the GitHub link on LinkedIn, uploaded by hand
+public/github-card.png
